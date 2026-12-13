@@ -1,0 +1,29 @@
+{
+  "title": "Peak of Eloquence: Nahjul-Balagha",
+  "edition": "Seventh U.S. Edition, 2009",
+  "editor": "Yasin T. Al-Jibouri",
+  "commentaryCredit": "Martyr Ayatollah Murtada Mutahhari (as credited on the title page)",
+  "publisher": "Tahrike Tarsile Qur’an, Inc.",
+  "isbn": [
+    "978-1-879402-34-8",
+    "978-1-879402-35-5"
+  ],
+  "language": "English",
+  "pageCount": 1024,
+  "counts": {
+    "Sermons": 238,
+    "Letters": 79,
+    "Sayings": 489
+  },
+  "sha256": "26150eaff546bba9d45acb98b057fa4be1b4ec2b0eb5fed555131398f18289a0",
+  "pdfUrl": "source/nahjul-balagha.pdf",
+  "reviewStatus": "Machine extracted; not fully proofread",
+  "license": "No reuse license identified in the supplied edition.",
+  "numberingNotes": [
+    "The supplied edition skips Sermon 24; no replacement text has been invented.",
+    "The source text joins a superscript footnote marker to this sermon number.",
+    "The source text joins a superscript footnote marker to this sermon number.",
+    "The source labels this item 352 between 331 and 333. Indexed here as 332; original label retained in the source-book view."
+  ],
+  "topicMethod": "Automatic keyword suggestions from text and commentary; not scholarly classifications."
+}
