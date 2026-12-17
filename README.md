@@ -43,3 +43,23 @@ The importer is intentionally specific to this edition and asserts expected coun
 The interface provides pagination, exact numbered-reference search, full-text collection search, source-book search, bookmarks, text-size controls, deep links and dark mode. Bookmarks and theme preferences use localStorage. Data is loaded as separate static JSON assets. Deploy the `dist/` folder to a static host with compression enabled.
 
 Authenticated accounts, an editorial admin system, database storage and audio remain outside this frontend implementation.
+
+## Reading and saved study
+
+The shared ivory, emerald and antique-gold design is applied across the homepage, collections, topics, about page, source book, reader and local profile. The reader displays one source page at a time inside an ornamental frame.
+
+Study tools:
+- Marker: select text to save a highlight in one of four colors.
+- Pencil: draw directly on the page; strokes save automatically.
+- Note: select text, then save a personal reflection.
+- Eraser: click an existing highlight or pencil stroke to remove it.
+- Undo: remove the most recent annotation on the current page.
+- Profile: filter saved highlights, notes, drawings and bookmarks; reopen the exact page, delete individual items, change your local display name, or export a JSON backup.
+
+Annotations use `nahjul-annotations-v1` in localStorage. Text selections are stored as offsets into stable paragraph IDs, with the content ID, language, page, selected quote, color and creation date. Drawings use normalized page coordinates; changes to text size or viewport can change their alignment with the reflowed text. Export saved study to back up this browser's data.
+
+Arabic and Urdu buttons and RTL styling are prepared. Per the user's instruction, their actual text remains pending a supplied source. No machine translations have been added. `public/data/translations.json` can accept separately attributed, matched entries keyed by content ID and `ar` / `ur`; the importer must verify cross-edition numbering before adding them.
+
+## Visual asset
+
+`public/images/library-hero.png` was generated using the built-in image generation tool. Final prompt: a luxurious scholarly book product photograph, emerald green leather Nahjul Balagha with gold embossed borders and Arabic title on a cream travertine pedestal, ivory plaster wall, soft olive leaf shadows, warm afternoon light, blank cream space at left; photorealistic editorial style, no UI or watermark. The reference's frame is recreated as responsive CSS borders and ornaments rather than embedding the checkerboard reference image.
