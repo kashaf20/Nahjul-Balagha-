@@ -50,3 +50,65 @@ test('study tools, profile and consistent framing work on mobile',async({page})=
 });
 
 
+test('dedicated Highlights and Saved passages sections show exact selections after reload',async({page})=>{
+ await page.goto('/#/sayings/81');await expect(page.locator('.annotatable-text')).toBeVisible();
+ const text=await page.locator('.annotatable-text p').first().textContent();
+ const first='The worth of every man',second='his attainments';
+ await page.getByRole('button',{name:'Marker',exact:true}).click();
+ await selectText(page,text.indexOf(first),text.indexOf(first)+first.length);
+ await page.getByRole('button',{name:'sage color',exact:true}).click();
+ await selectText(page,text.indexOf(second),text.indexOf(second)+second.length);
+ await page.getByRole('button',{name:'Bookmark passage',exact:true}).click();
+ await page.getByRole('button',{name:'My saved study',exact:true}).click();
+ await page.getByRole('button',{name:'Open highlights section',exact:true}).click();
+ await expect(page).toHaveURL(/#\/profile\/highlights$/);
+ await expect(page.getByRole('heading',{name:'My highlights',exact:true})).toBeVisible();
+ await expect(page.locator('.highlight-card')).toHaveCount(2);
+ expect((await page.locator('.exact-marked-words mark').allTextContents()).sort()).toEqual([first,second].sort());
+ await page.reload();await expect(page.locator('.highlight-card')).toHaveCount(2);
+ await page.getByRole('button',{name:'gold highlights',exact:true}).click();
+ await expect(page.locator('.highlight-card')).toHaveCount(1);await expect(page.locator('.exact-marked-words mark')).toHaveText(first);
+ await page.getByRole('button',{name:'All colors',exact:true}).click();
+ await page.getByLabel('Search saved study',{exact:true}).fill(second);
+ await expect(page.locator('.highlight-card')).toHaveCount(1);await expect(page.locator('.exact-marked-words mark')).toHaveText(second);
+ await page.getByText('See surrounding text',{exact:true}).click();await expect(page.locator('.highlight-context p')).toContainText(second);
+ await page.getByRole('button',{name:'Read in context',exact:true}).click();
+ await expect(page.locator('.focused-highlight')).toHaveText(second);
+ await page.getByRole('button',{name:'My saved study',exact:true}).click();
+ await page.getByRole('button',{name:'Open saved passages section',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'My saved passages',exact:true})).toBeVisible();
+ await expect(page.locator('.bookmark-card')).toHaveCount(1);await expect(page.locator('.highlight-card')).toHaveCount(0);
+ await page.reload();await expect(page.getByRole('heading',{name:'My saved passages',exact:true})).toBeVisible();
+});
+
+test('a selection across paragraphs is saved as one complete highlight',async({page})=>{
+ await page.goto('/#/sayings/81');await expect(page.locator('.annotatable-text')).toBeVisible();
+ await page.getByRole('button',{name:'Marker',exact:true}).click();
+ const selected=await page.locator('.annotatable-text').evaluate(container=>{
+  const ps=container.querySelectorAll('p'),a=ps[0].firstChild,b=ps[1].firstChild;
+  const range=document.createRange();range.setStart(a,15);range.setEnd(b,35);
+  const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+  const texts=[ps[0].textContent.slice(15),ps[1].textContent.slice(0,35)];
+  ps[1].dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerType:'mouse'}));return texts;
+ });
+ await page.getByRole('button',{name:'My saved study',exact:true}).click();
+ await page.getByRole('button',{name:'Open highlights section',exact:true}).click();
+ await expect(page.locator('.highlight-card')).toHaveCount(1);
+ expect(await page.locator('.exact-marked-words mark').allTextContents()).toEqual(selected);
+ await page.reload();await expect(page.locator('.exact-marked-words mark')).toHaveCount(2);expect(await page.locator('.exact-marked-words mark').allTextContents()).toEqual(selected);
+ await page.getByRole('button',{name:'Delete saved annotation',exact:true}).click();
+ await expect(page.locator('.highlight-card')).toHaveCount(0);
+ expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).length,key)).toBe(0);
+});
+
+test('legacy highlights stay readable and section cards work on mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem('nahjul-annotations-v1',JSON.stringify([{id:'legacy-highlight',type:'highlight',contentId:'Sayings81',entryTitle:'Saying 81',contentType:'Sayings',number:81,language:'en',section:0,paragraph:'en:0:0',start:0,end:14,text:'Imam Ali ibn A',color:'gold',createdAt:'2026-12-17T12:00:00Z'}])));
+ await page.goto('/#/profile/highlights');await expect(page.getByRole('heading',{name:'My highlights',exact:true})).toBeVisible();
+ await expect(page.locator('.exact-marked-words mark')).toHaveText('Imam Ali ibn A');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('button',{name:'Open saved passages section',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'My saved passages',exact:true})).toBeVisible();
+ await page.screenshot({path:'tmp/saved-sections-mobile.png',fullPage:true});
+});
+

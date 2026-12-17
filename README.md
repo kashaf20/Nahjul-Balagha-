@@ -63,3 +63,11 @@ Arabic and Urdu buttons and RTL styling are prepared. Per the user's instruction
 ## Visual asset
 
 `public/images/library-hero.png` was generated using the built-in image generation tool. Final prompt: a luxurious scholarly book product photograph, emerald green leather Nahjul Balagha with gold embossed borders and Arabic title on a cream travertine pedestal, ivory plaster wall, soft olive leaf shadows, warm afternoon light, blank cream space at left; photorealistic editorial style, no UI or watermark. The reference's frame is recreated as responsive CSS borders and ornaments rather than embedding the checkerboard reference image.
+
+## Profile collections and ornamental frame
+
+The profile has separate addressable collections: `#/profile/highlights`, `#/profile/saved`, `#/profile/notes` and `#/profile/drawings`. The large collection cards and sidebar open those sections directly. Highlight cards display the exact selected words without truncation, show their reference and page, and support word search, color filtering, sorting, copying and returning to the marked text in context. Empty filtered results are distinguished from an empty collection.
+
+Selections spanning multiple paragraphs share a `groupId` and appear as one highlight with every selected portion preserved. Existing records without that field continue to display individually; original localStorage records are retained. Deleting a grouped highlight removes all its paragraph portions together.
+
+`OrnamentalFrame.jsx` draws fixed-proportion SVG floral corners with continuous CSS gold rules and center diamonds. It is shared by the reading pages and the source book, scales to mobile widths, and does not capture text selection or pencil events.

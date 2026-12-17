@@ -9,6 +9,7 @@ import Profile from './components/Profile.jsx';
 import Breadcrumbs from './components/Breadcrumbs.jsx';
 import {readStored,saveStored,annotationKey} from './study.js';
 import './redesign.css';
+import './study-layout.css';
 const pdfUrl=import.meta.env.BASE_URL+source.pdfUrl;
 const normalize=text=>text.normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/\s+/g,' ').toLowerCase();
 const topics=[['Justice',Scale],['Knowledge',BookOpen],['Patience',Sprout],['Character',Heart],['Faith & Worship',Compass],['Leadership',Feather]];
