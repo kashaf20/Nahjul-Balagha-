@@ -46,7 +46,7 @@ Authenticated accounts, an editorial admin system, database storage and audio re
 
 ## Interface and responsive layout
 
-The interface uses a single stylesheet, `src/professional.css`, with shared color, surface, border and typography tokens. Home and About are dedicated components. The homepage contains a reading desk, working search form, collection cards, topic links and personal-library shortcuts. Generated hero artwork and the earlier decorative style layers have been removed.
+The interface uses a single stylesheet, `src/professional.css`, with shared color, surface, border and typography tokens. Home and About are dedicated components. The homepage contains a reading desk, working search form, collection cards, topic links and personal-library shortcuts. The original book-and-marble image is retained as the homepage hero background, with a responsive text overlay. The earlier decorative style layers have been consolidated.
 
 Navigation collapses into an accessible menu before the desktop header becomes crowded. On phones, cards stack, the profile header uses a grid, and reader tools become a sticky two-row toolbar. Fields use 16px text to avoid focus zoom on mobile browsers. Profile section tabs and source-book navigation can scroll inside their own rows without widening the page. Light and dark modes use the same layout tokens.
 

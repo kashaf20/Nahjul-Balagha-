@@ -41,3 +41,34 @@
  .profile-collection .saved-card-actions button{width:34px;height:38px}
 }
 @media(max-width:700px){.collection-search-row{flex-wrap:wrap}.collection-search{flex-basis:100%}.collection-search-row select{margin-left:auto;min-height:44px;width:142px}.highlight-color-filters button{min-height:44px}}
+/* Retain the original homepage artwork alongside the updated UI. */
+.home-intro-with-image{position:relative;isolation:isolate;display:block;overflow:hidden;min-height:465px;background:#f8f1e5;padding:44px}
+.home-intro-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.home-intro-with-image::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fbf5e9 0%,#fbf5e9f5 31%,#fbf5e985 48%,#fbf5e900 65%);z-index:-1}
+.home-intro-with-image .home-intro-copy{max-width:48%}
+.home-intro-with-image h1{color:#253b30}
+.home-intro-with-image h1 span{color:#947233}
+.home-intro-with-image .home-intro-copy>p{color:#51614f}
+.home-intro-with-image .section-kicker,.home-intro-with-image .edition-label{color:#52634d}
+.home-intro-with-image .secondary{background:#fffdf4d9;border-color:#cfc3a9;color:#253b30}
+.home-page>.reading-desk{margin-top:22px;display:grid;grid-template-columns:190px minmax(0,1fr) auto;align-items:center;background:var(--surface)}
+.home-page>.reading-desk .desk-heading{height:100%;border-bottom:0;border-right:1px solid var(--line)}
+.home-page>.reading-desk .desk-current{display:grid;grid-template-columns:1fr auto;gap:1px 18px;padding:17px 22px}
+.home-page>.reading-desk .desk-current>.section-kicker{grid-column:1}
+.home-page>.reading-desk .desk-current h3{font-size:19px;margin-top:4px;grid-column:1}
+.home-page>.reading-desk .desk-current>p{margin:4px 0 0;grid-column:1;font-size:11px}
+.home-page>.reading-desk .desk-current>.text-link{grid-column:2;grid-row:1/4;white-space:nowrap}
+.home-page>.reading-desk .desk-saved{border:0;border-left:1px solid var(--line);height:100%;max-width:260px;flex-wrap:wrap;gap:7px;font-size:10px}
+.home-page>.reading-desk .desk-saved>button{width:100%;margin:0 0 0 23px}
+.dark .home-intro-with-image{background:#26372a}
+.dark .home-intro-background{filter:brightness(.8)}
+.dark .home-intro-with-image::before{background:linear-gradient(90deg,#1c2c22 0%,#1c2c22f5 30%,#1c2c2280 50%,transparent 70%)}
+.dark .home-intro-with-image h1{color:#f2efe3}
+.dark .home-intro-with-image h1 span{color:#dac28b}
+.dark .home-intro-with-image .home-intro-copy>p,.dark .home-intro-with-image .section-kicker,.dark .home-intro-with-image .edition-label{color:#c1cbbd}
+.dark .home-intro-with-image .secondary{background:#253a2bd9;color:#ede8d8;border-color:#56664d}
+@media(max-width:1100px) and (min-width:701px){.home-intro-with-image{min-height:455px;padding:32px}.home-intro-with-image .home-intro-copy{max-width:53%}.home-page>.reading-desk{grid-template-columns:155px minmax(0,1fr)}.home-page>.reading-desk .desk-saved{grid-column:1/-1;max-width:none;border:0;border-top:1px solid var(--line);flex-wrap:nowrap;padding:13px 20px}.home-page>.reading-desk .desk-saved>button{width:auto;margin-left:auto}}
+@media(max-width:700px){.home-intro-with-image{min-height:0;padding:25px 23px 290px;background:#fbf5e9}.home-intro-with-image .home-intro-copy{max-width:none}.home-intro-background{top:auto;bottom:0;height:280px;object-position:75% center;mask-image:linear-gradient(180deg,transparent,#000 22%);z-index:-1}.home-intro-with-image::before{display:none}.home-page>.reading-desk{display:block;margin-top:16px}.home-page>.reading-desk .desk-heading{border:0;border-bottom:1px solid var(--line);padding:15px 18px}.home-page>.reading-desk .desk-current{display:block;padding:18px}.home-page>.reading-desk .desk-current h3{font-size:22px;margin-top:8px}.home-page>.reading-desk .desk-current>p{font-size:12px;margin:5px 0 10px}.home-page>.reading-desk .desk-saved{border:0;border-top:1px solid var(--line);max-width:none;flex-wrap:nowrap;padding:13px 17px}.home-page>.reading-desk .desk-saved>button{width:auto;margin-left:auto}.dark .home-intro-with-image{background:#1c2c22}}
+@media(max-width:380px){.home-intro-with-image{padding:24px 18px 245px}.home-intro-background{height:235px}}
+@media(min-width:701px){.home-intro-background{left:auto;right:0;width:66%;object-position:75% center}}
+@media(max-width:700px){.home-intro-background{left:0;right:0;width:100%}}
