@@ -1,8 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#163e35"/><meta name="description" content="Explore the sermons, letters and wisdom of Nahjul Balagha. A thoughtful space to read and reflect."/><title>Nahjul Balagha — The Peak of Eloquence</title>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#ffffff"/><meta name="description" content="Explore the sermons, letters and wisdom of Nahjul Balagha. A thoughtful space to read and reflect."/><title>Nahjul Balagha — The Peak of Eloquence</title>
+<link rel="preload" href="%BASE_URL%fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin/>
 <script>
   // Start the selected logo before the app bundle or library data is ready.
-  let logoTheme = 'light';
-  try { if (localStorage.getItem('theme') === 'dark') logoTheme = 'dark'; } catch {}
+  let appearance = 'light';
+  try { const saved = localStorage.getItem('theme'); if (['light','sepia','gray','dark'].includes(saved)) appearance = saved; } catch {}
+  document.documentElement.style.backgroundColor = {light:'#fff',sepia:'#f7efdf',gray:'#dedee1',dark:'#101012'}[appearance];
+  const logoTheme = appearance === 'dark' ? 'dark' : 'light';
   const logoPreload = document.createElement('link');
   logoPreload.rel = 'preload';
   logoPreload.as = 'image';

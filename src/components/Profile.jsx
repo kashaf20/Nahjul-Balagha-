@@ -54,7 +54,7 @@ export default function Profile({entries, annotations, updateAnnotations, saved,
   const exportNotes=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),name,bookmarks:saved,annotations},null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='nahjul-balagha-saved-study.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
   const copy=async a=>{try{await navigator.clipboard.writeText(a.text);setCopied(a.id);setCopyError('');setTimeout(()=>setCopied(null),2000)}catch{setCopyError('Copy is unavailable. Select the marked words to copy them.')}};
 
-  return <main className="container profile-page">
+  return <main id="main-content" className="container profile-page">
     <Breadcrumbs navigate={navigate} items={[{label:'My profile',action:tab!=='all'?()=>showSection('all'):undefined},...(tab!=='all'?[{label:active.label}]:[])]}/>
     <div className="profile-banner">
       <div className="profile-avatar"><UserRound size={36}/></div>
