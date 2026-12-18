@@ -1,1 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#163e35"/><meta name="description" content="Explore the sermons, letters and wisdom of Nahjul Balagha. A thoughtful space to read and reflect."/><title>Nahjul Balagha — The Peak of Eloquence</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#163e35"/><meta name="description" content="Explore the sermons, letters and wisdom of Nahjul Balagha. A thoughtful space to read and reflect."/><title>Nahjul Balagha — The Peak of Eloquence</title>
+<script>
+  // Start the selected logo before the app bundle or library data is ready.
+  let logoTheme = 'light';
+  try { if (localStorage.getItem('theme') === 'dark') logoTheme = 'dark'; } catch {}
+  const logoPreload = document.createElement('link');
+  logoPreload.rel = 'preload';
+  logoPreload.as = 'image';
+  logoPreload.type = 'image/webp';
+  logoPreload.fetchPriority = 'high';
+  logoPreload.href = '%BASE_URL%images/nahjul-balagha-logo-' + logoTheme + '-660.webp';
+  document.head.append(logoPreload);
+</script>
+</head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
