@@ -1,137 +1,137 @@
-line,start,asr_start,forced_start,confidence,method
-1,5.284,4.22,3.72,0.834,word anchor + recorded speech onset
-2,10.404,9.72,10.44,0.711,word anchor + recorded speech onset
-3,15.812,15.08,14.36,0.751,word anchor + recorded speech onset
-4,20.26,19.02,19.28,0.74,word anchor + recorded speech onset
-5,26.148,25.26,24.76,0.559,word anchor + recorded speech onset
-6,31.876,31.14,31.1,0.699,word anchor + recorded speech onset
-7,36.132,35.42,35.44,0.946,word anchor + recorded speech onset
-8,40.228,39.42,39.44,0.66,word anchor + recorded speech onset
-9,44.132,43.52,43.02,0.669,word anchor + recorded speech onset
-10,53.636,53.0,53.0,0.736,word anchor + recorded speech onset
-11,61.476,60.58,60.88,0.729,word anchor + recorded speech onset
-12,66.08,66.08,65.58,0.349,recognized-word anchor
-13,71.812,71.18,71.02,0.518,word anchor + recorded speech onset
-14,74.884,74.0,74.82,0.825,word anchor + recorded speech onset
-15,77.1,77.08,77.1,0.77,known-text attention alignment
-16,80.72,80.72,80.72,0.689,known-text attention alignment
-17,86.276,86.16,85.34,0.795,word anchor + recorded speech onset
-18,89.08,88.82,89.08,0.637,known-text attention alignment
-19,95.236,94.54,94.04,0.459,word anchor + recorded speech onset
-20,104.068,103.2,103.64,0.76,word anchor + recorded speech onset
-21,109.7,109.64,109.06,0.771,word anchor + recorded speech onset
-22,116.16,116.16,115.66,0.372,recognized-word anchor
-23,120.64,121.4,120.64,0.765,known-text attention alignment
-24,124.94,125.06,124.94,0.732,known-text attention alignment
-25,128.708,127.36,127.82,0.551,word anchor + recorded speech onset
-26,132.5,132.44,132.5,0.643,known-text attention alignment
-27,139.684,138.36,138.78,0.659,word anchor + recorded speech onset
-28,142.628,141.76,141.26,0.564,word anchor + recorded speech onset
-29,146.564,145.66,145.88,0.733,word anchor + recorded speech onset
-30,152.836,152.6,152.34,0.304,word anchor + recorded speech onset
-31,157.44,157.9,157.44,0.719,known-text attention alignment
-32,162.16,162.16,161.68,0.814,recognized-word anchor
-33,165.764,165.66,165.42,0.535,word anchor + recorded speech onset
-34,169.156,169.1,168.6,0.376,word anchor + recorded speech onset
-35,171.96,171.96,171.44,0.528,recognized-word anchor
-36,177.956,178.18,177.6,0.619,word anchor + recorded speech onset
-37,183.332,183.5,182.48,0.57,word anchor + recorded speech onset
-38,187.108,186.3,186.96,0.722,word anchor + recorded speech onset
-39,190.628,190.02,189.52,0.556,word anchor + recorded speech onset
-40,196.94,196.88,196.94,0.548,known-text attention alignment
-41,200.28,200.46,200.28,0.821,known-text attention alignment
-42,207.044,206.7,206.04,0.51,word anchor + recorded speech onset
-43,211.076,209.8,210.92,0.726,word anchor + recorded speech onset
-44,214.72,214.72,214.22,0.343,recognized-word anchor
-45,221.508,220.94,220.78,0.488,word anchor + recorded speech onset
-46,224.676,224.0,224.64,0.535,word anchor + recorded speech onset
-47,229.54,229.56,229.54,0.61,known-text attention alignment
-48,234.3,234.3,234.3,0.498,known-text attention alignment
-49,239.38,239.38,238.88,0.302,recognized-word anchor
-50,242.58,243.2,242.58,0.504,known-text attention alignment
-51,245.74,245.74,245.22,0.511,recognized-word anchor
-52,251.94,252.4,251.94,0.469,known-text attention alignment
-53,257.44,257.44,256.94,0.772,recognized-word anchor
-54,260.5,261.22,260.5,0.487,known-text attention alignment
-55,264.28,264.28,263.78,0.804,recognized-word anchor
-56,271.38,271.96,271.38,0.489,known-text attention alignment
-57,276.54,276.6,276.54,0.616,known-text attention alignment
-58,280.76,280.78,280.76,0.694,known-text attention alignment
-59,285.94,286.52,285.94,0.682,known-text attention alignment
-60,289.74,289.74,289.24,0.577,recognized-word anchor
-61,293.3,293.28,293.3,0.665,known-text attention alignment
-62,299.524,299.32,299.32,0.534,word anchor + recorded speech onset
-63,303.684,302.88,303.06,0.898,word anchor + recorded speech onset
-64,306.74,306.68,306.74,0.418,known-text attention alignment
-65,310.948,310.34,310.3,0.547,word anchor + recorded speech onset
-66,314.852,314.22,313.72,0.512,word anchor + recorded speech onset
-67,320.324,319.72,319.74,0.635,word anchor + recorded speech onset
-68,322.84,322.82,322.84,0.672,known-text attention alignment
-69,327.22,327.16,327.22,0.626,known-text attention alignment
-70,332.28,332.08,332.28,0.59,known-text attention alignment
-71,336.64,336.74,336.64,0.647,known-text attention alignment
-72,339.94,339.1,338.6,0.423,word anchor + recorded speech onset
-73,346.9,346.6,346.9,0.58,known-text attention alignment
-74,350.48,350.64,350.48,0.637,known-text attention alignment
-75,353.28,354.4,353.28,0.556,known-text attention alignment
-76,356.868,356.04,356.06,0.799,word anchor + recorded speech onset
-77,359.52,359.56,359.52,0.73,known-text attention alignment
-78,363.78,363.78,363.28,0.605,recognized-word anchor
-79,367.16,367.18,367.16,0.695,known-text attention alignment
-80,372.676,371.56,371.9,0.722,word anchor + recorded speech onset
-81,375.52,375.52,375.52,0.564,known-text attention alignment
-82,379.68,380.14,379.68,0.639,known-text attention alignment
-83,384.964,384.56,384.26,0.642,word anchor + recorded speech onset
-84,390.116,390.42,389.92,0.775,word anchor + recorded speech onset
-85,397.796,397.04,397.32,0.637,word anchor + recorded speech onset
-86,405.4,405.4,405.4,0.716,known-text attention alignment
-87,411.204,411.06,411.04,0.628,word anchor + recorded speech onset
-88,414.48,414.48,413.98,0.485,recognized-word anchor
-89,418.56,418.9,418.56,0.386,known-text attention alignment
-90,422.54,422.04,422.54,0.663,known-text attention alignment
-91,425.26,425.26,425.26,0.772,known-text attention alignment
-92,429.08,429.08,429.08,0.472,known-text attention alignment
-93,433.316,432.44,433.2,0.84,word anchor + recorded speech onset
-94,436.04,436.04,435.54,0.475,recognized-word anchor
-95,443.684,442.56,443.52,0.446,word anchor + recorded speech onset
-96,451.748,450.74,451.3,0.395,word anchor + recorded speech onset
-97,456.26,455.82,455.8,0.529,word anchor + recorded speech onset
-98,462.32,462.32,461.82,0.347,recognized-word anchor
-99,469.284,468.22,468.7,0.717,word anchor + recorded speech onset
-100,473.46,473.46,473.46,0.549,known-text attention alignment
-101,476.16,475.82,476.16,0.621,known-text attention alignment
-102,481.48,481.5,481.48,0.797,known-text attention alignment
-103,483.96,484.24,483.96,0.611,known-text attention alignment
-104,487.08,487.08,486.58,0.69,recognized-word anchor
-105,492.28,492.26,492.28,0.419,known-text attention alignment
-106,498.22,498.34,498.22,0.441,known-text attention alignment
-107,504.868,505.26,501.96,0.558,word anchor + recorded speech onset
-108,509.52,509.52,509.02,0.604,recognized-word anchor
-109,514.756,514.58,514.74,0.51,word anchor + recorded speech onset
-110,519.556,519.86,518.96,0.696,word anchor + recorded speech onset
-111,525.956,526.32,525.52,0.495,word anchor + recorded speech onset
-112,532.228,531.78,531.28,0.679,word anchor + recorded speech onset
-113,541.508,541.18,538.22,0.579,word anchor + recorded speech onset
-114,549.316,548.78,547.64,0.643,word anchor + recorded speech onset
-115,556.58,555.6,555.1,0.605,word anchor + recorded speech onset
-116,560.04,560.28,560.04,0.468,known-text attention alignment
-117,566.788,566.64,566.38,0.609,word anchor + recorded speech onset
-118,579.556,579.46,578.96,0.536,word anchor + recorded speech onset
-119,585.924,585.78,584.56,0.504,word anchor + recorded speech onset
-120,591.876,591.68,591.66,0.831,word anchor + recorded speech onset
-121,597.732,597.24,597.26,0.824,word anchor + recorded speech onset
-122,604.676,604.04,603.54,0.541,word anchor + recorded speech onset
-123,610.28,610.2,610.28,0.599,known-text attention alignment
-124,613.604,613.42,613.36,0.552,word anchor + recorded speech onset
-125,618.62,618.62,618.62,0.866,known-text attention alignment
-126,623.108,623.0,622.68,0.58,word anchor + recorded speech onset
-127,629.06,628.78,628.28,0.448,word anchor + recorded speech onset
-128,632.04,632.24,632.04,0.275,known-text attention alignment
-129,639.04,638.68,639.04,0.729,known-text attention alignment
-130,643.62,643.38,642.5,0.698,word anchor + recorded speech onset
-131,646.44,646.66,646.44,0.648,known-text attention alignment
-132,652.548,652.3,651.8,0.786,word anchor + recorded speech onset
-133,659.3,658.26,658.22,0.672,word anchor + recorded speech onset
-134,667.396,667.1,666.74,0.611,word anchor + recorded speech onset
-135,670.56,670.56,670.56,0.849,known-text attention alignment
-136,677.764,677.18,676.68,0.484,word anchor + recorded speech onset
+line,start,previous_start,asr_start,attention_start,acoustic_start,confidence,method
+1,5.303,5.284,4.22,3.72,5.303,0.993,Arabic acoustic CTC forced alignment
+2,10.482,10.404,9.72,10.44,10.482,0.736,Arabic acoustic CTC forced alignment
+3,15.883,15.812,15.08,14.36,15.883,0.795,Arabic acoustic CTC forced alignment
+4,20.323,20.26,19.02,19.28,20.323,0.877,Arabic acoustic CTC forced alignment
+5,26.242,26.148,25.26,24.76,26.242,0.954,Arabic acoustic CTC forced alignment
+6,31.902,31.876,31.14,31.1,31.902,0.869,Arabic acoustic CTC forced alignment
+7,36.183,36.132,35.42,35.44,36.183,0.808,Arabic acoustic CTC forced alignment
+8,40.303,40.228,39.42,39.44,40.303,0.736,Arabic acoustic CTC forced alignment
+9,44.183,44.132,43.52,43.02,44.183,0.84,Arabic acoustic CTC forced alignment
+10,53.723,53.636,53.0,53.0,53.723,0.896,Arabic acoustic CTC forced alignment
+11,61.483,61.476,60.58,60.88,61.483,0.949,Arabic acoustic CTC forced alignment
+12,66.023,66.08,66.08,65.58,66.023,0.711,Arabic acoustic CTC forced alignment
+13,71.883,71.812,71.18,71.02,71.883,0.898,Arabic acoustic CTC forced alignment
+14,74.943,74.884,74.0,74.82,74.943,0.811,Arabic acoustic CTC forced alignment
+15,77.383,77.1,77.08,77.1,77.383,0.819,Arabic acoustic CTC forced alignment
+16,80.802,80.72,80.72,80.72,80.802,0.78,Arabic acoustic CTC forced alignment
+17,86.323,86.276,86.16,85.34,86.323,0.919,Arabic acoustic CTC forced alignment
+18,89.222,89.08,88.82,89.08,89.222,0.79,Arabic acoustic CTC forced alignment
+19,95.243,95.236,94.54,94.04,95.243,0.858,Arabic acoustic CTC forced alignment
+20,104.123,104.068,103.2,103.64,104.123,0.943,Arabic acoustic CTC forced alignment
+21,109.743,109.7,109.64,109.06,109.743,0.976,Arabic acoustic CTC forced alignment
+22,117.163,116.16,116.16,115.66,117.163,0.676,Arabic acoustic CTC forced alignment
+23,121.603,120.64,121.4,120.64,121.603,0.996,Arabic acoustic CTC forced alignment
+24,125.082,124.94,125.06,124.94,125.082,0.817,Arabic acoustic CTC forced alignment
+25,128.722,128.708,127.36,127.82,128.722,0.893,Arabic acoustic CTC forced alignment
+26,133.242,132.5,132.44,132.5,133.242,0.783,Arabic acoustic CTC forced alignment
+27,139.722,139.684,138.36,138.78,139.722,0.803,Arabic acoustic CTC forced alignment
+28,142.623,142.628,141.76,141.26,142.623,0.86,Arabic acoustic CTC forced alignment
+29,146.582,146.564,145.66,145.88,146.582,0.81,Arabic acoustic CTC forced alignment
+30,152.882,152.836,152.6,152.34,152.882,0.741,Arabic acoustic CTC forced alignment
+31,157.843,157.44,157.9,157.44,157.843,0.861,Arabic acoustic CTC forced alignment
+32,162.302,162.16,162.16,161.68,162.302,0.908,Arabic acoustic CTC forced alignment
+33,165.802,165.764,165.66,165.42,165.802,0.76,Arabic acoustic CTC forced alignment
+34,169.182,169.156,169.1,168.6,169.182,0.74,Arabic acoustic CTC forced alignment
+35,172.123,171.96,171.96,171.44,172.123,0.869,Arabic acoustic CTC forced alignment
+36,177.982,177.956,178.18,177.6,177.982,0.735,Arabic acoustic CTC forced alignment
+37,183.343,183.332,183.5,182.48,183.343,0.686,Arabic acoustic CTC forced alignment
+38,187.162,187.108,186.3,186.96,187.162,0.864,Arabic acoustic CTC forced alignment
+39,190.623,190.628,190.02,189.52,190.623,0.86,Arabic acoustic CTC forced alignment
+40,196.902,196.94,196.88,196.94,196.902,0.72,Arabic acoustic CTC forced alignment
+41,200.642,200.28,200.46,200.28,200.642,0.805,Arabic acoustic CTC forced alignment
+42,207.102,207.044,206.7,206.04,207.102,0.664,Arabic acoustic CTC forced alignment
+43,211.123,211.076,209.8,210.92,211.123,0.913,Arabic acoustic CTC forced alignment
+44,214.882,214.72,214.72,214.22,214.882,0.792,Arabic acoustic CTC forced alignment
+45,221.542,221.508,220.94,220.78,221.542,0.464,Arabic acoustic CTC forced alignment
+46,224.682,224.676,224.0,224.64,224.682,0.805,Arabic acoustic CTC forced alignment
+47,229.782,229.54,229.56,229.54,229.782,0.876,Arabic acoustic CTC forced alignment
+48,234.762,234.3,234.3,234.3,234.762,0.857,Arabic acoustic CTC forced alignment
+49,239.262,239.38,239.38,238.88,239.262,0.765,Arabic acoustic CTC forced alignment
+50,243.082,242.58,243.2,242.58,243.082,0.797,Arabic acoustic CTC forced alignment
+51,245.623,245.74,245.74,245.22,245.623,0.805,Arabic acoustic CTC forced alignment
+52,252.802,251.94,252.4,251.94,252.802,0.879,Arabic acoustic CTC forced alignment
+53,257.222,257.44,257.44,256.94,257.222,0.919,Arabic acoustic CTC forced alignment
+54,261.082,260.5,261.22,260.5,261.082,0.82,Arabic acoustic CTC forced alignment
+55,264.402,264.28,264.28,263.78,264.402,0.873,Arabic acoustic CTC forced alignment
+56,272.123,271.38,271.96,271.38,272.123,0.823,Arabic acoustic CTC forced alignment
+57,277.183,276.54,276.6,276.54,277.183,0.684,Arabic acoustic CTC forced alignment
+58,280.863,280.76,280.78,280.76,280.863,0.734,Arabic acoustic CTC forced alignment
+59,286.623,285.94,286.52,285.94,286.623,0.913,Arabic acoustic CTC forced alignment
+60,290.342,289.74,289.74,289.24,290.342,0.921,Arabic acoustic CTC forced alignment
+61,293.702,293.3,293.28,293.3,293.702,0.841,Arabic acoustic CTC forced alignment
+62,299.642,299.524,299.32,299.32,299.642,0.804,Arabic acoustic CTC forced alignment
+63,303.743,303.684,302.88,303.06,303.743,0.97,Arabic acoustic CTC forced alignment
+64,307.262,306.74,306.68,306.74,307.262,0.694,Arabic acoustic CTC forced alignment
+65,311.002,310.948,310.34,310.3,311.002,0.668,Arabic acoustic CTC forced alignment
+66,314.842,314.852,314.22,313.72,314.842,0.876,Arabic acoustic CTC forced alignment
+67,320.322,320.324,319.72,319.74,320.322,0.818,Arabic acoustic CTC forced alignment
+68,323.402,322.84,322.82,322.84,323.402,0.821,Arabic acoustic CTC forced alignment
+69,327.762,327.22,327.16,327.22,327.762,0.918,Arabic acoustic CTC forced alignment
+70,332.923,332.28,332.08,332.28,332.923,0.792,Arabic acoustic CTC forced alignment
+71,336.882,336.64,336.74,336.64,336.882,0.924,Arabic acoustic CTC forced alignment
+72,339.983,339.94,339.1,338.6,339.983,0.797,Arabic acoustic CTC forced alignment
+73,347.462,346.9,346.6,346.9,347.462,0.785,Arabic acoustic CTC forced alignment
+74,350.782,350.48,350.64,350.48,350.782,0.702,Arabic acoustic CTC forced alignment
+75,353.522,353.28,354.4,353.28,353.522,0.891,Arabic acoustic CTC forced alignment
+76,356.882,356.868,356.04,356.06,356.882,0.942,Arabic acoustic CTC forced alignment
+77,360.262,359.52,359.56,359.52,360.262,0.925,Arabic acoustic CTC forced alignment
+78,363.923,363.78,363.78,363.28,363.923,0.935,Arabic acoustic CTC forced alignment
+79,367.602,367.16,367.18,367.16,367.602,0.943,Arabic acoustic CTC forced alignment
+80,372.722,372.676,371.56,371.9,372.722,0.751,Arabic acoustic CTC forced alignment
+81,376.222,375.52,375.52,375.52,376.222,0.743,Arabic acoustic CTC forced alignment
+82,380.262,379.68,380.14,379.68,380.262,0.849,Arabic acoustic CTC forced alignment
+83,385.062,384.964,384.56,384.26,385.062,0.88,Arabic acoustic CTC forced alignment
+84,390.183,390.116,390.42,389.92,390.183,0.885,Arabic acoustic CTC forced alignment
+85,397.863,397.796,397.04,397.32,397.863,0.841,Arabic acoustic CTC forced alignment
+86,405.662,405.4,405.4,405.4,405.662,0.87,Arabic acoustic CTC forced alignment
+87,411.222,411.204,411.06,411.04,411.222,0.827,Arabic acoustic CTC forced alignment
+88,415.282,414.48,414.48,413.98,415.282,0.786,Arabic acoustic CTC forced alignment
+89,419.322,418.56,418.9,418.56,419.322,0.899,Arabic acoustic CTC forced alignment
+90,423.062,422.54,422.04,422.54,423.062,0.781,Arabic acoustic CTC forced alignment
+91,425.363,425.26,425.26,425.26,425.363,0.861,Arabic acoustic CTC forced alignment
+92,429.423,429.08,429.08,429.08,429.423,0.767,Arabic acoustic CTC forced alignment
+93,433.303,433.316,432.44,433.2,433.303,0.835,Arabic acoustic CTC forced alignment
+94,436.322,436.04,436.04,435.54,436.322,0.898,Arabic acoustic CTC forced alignment
+95,443.662,443.684,442.56,443.52,443.662,0.828,Arabic acoustic CTC forced alignment
+96,451.782,451.748,450.74,451.3,451.782,0.81,Arabic acoustic CTC forced alignment
+97,456.262,456.26,455.82,455.8,456.262,0.845,Arabic acoustic CTC forced alignment
+98,463.322,462.32,462.32,461.82,463.322,0.644,Arabic acoustic CTC forced alignment
+99,469.382,469.284,468.22,468.7,469.382,0.972,Arabic acoustic CTC forced alignment
+100,473.502,473.46,473.46,473.46,473.502,0.824,Arabic acoustic CTC forced alignment
+101,476.243,476.16,475.82,476.16,476.243,0.703,Arabic acoustic CTC forced alignment
+102,481.842,481.48,481.5,481.48,481.842,0.769,Arabic acoustic CTC forced alignment
+103,484.702,483.96,484.24,483.96,484.702,0.881,Arabic acoustic CTC forced alignment
+104,487.423,487.08,487.08,486.58,487.423,0.8,Arabic acoustic CTC forced alignment
+105,492.662,492.28,492.26,492.28,492.662,0.896,Arabic acoustic CTC forced alignment
+106,498.502,498.22,498.34,498.22,498.502,0.805,Arabic acoustic CTC forced alignment
+107,504.942,504.868,505.26,501.96,504.942,0.81,Arabic acoustic CTC forced alignment
+108,509.782,509.52,509.52,509.02,509.782,0.772,Arabic acoustic CTC forced alignment
+109,514.783,514.756,514.58,514.74,514.783,0.879,Arabic acoustic CTC forced alignment
+110,519.643,519.556,519.86,518.96,519.643,0.768,Arabic acoustic CTC forced alignment
+111,525.983,525.956,526.32,525.52,525.983,0.801,Arabic acoustic CTC forced alignment
+112,532.942,532.228,531.78,531.28,532.942,0.509,Arabic acoustic CTC forced alignment
+113,541.543,541.508,541.18,538.22,541.543,0.771,Arabic acoustic CTC forced alignment
+114,549.322,549.316,548.78,547.64,549.322,0.834,Arabic acoustic CTC forced alignment
+115,556.543,556.58,555.6,555.1,556.543,0.893,Arabic acoustic CTC forced alignment
+116,560.223,560.04,560.28,560.04,560.223,0.766,Arabic acoustic CTC forced alignment
+117,566.803,566.788,566.64,566.38,566.803,0.627,Arabic acoustic CTC forced alignment
+118,579.583,579.556,579.46,578.96,579.583,0.53,Arabic acoustic CTC forced alignment
+119,585.963,585.924,585.78,584.56,585.963,0.73,Arabic acoustic CTC forced alignment
+120,591.903,591.876,591.68,591.66,591.903,0.671,Arabic acoustic CTC forced alignment
+121,597.743,597.732,597.24,597.26,597.743,0.376,Arabic acoustic CTC forced alignment
+122,604.522,604.676,604.04,603.54,601.723,0.887,Arabic acoustic CTC forced alignment; isolated-prefix/pause review
+123,610.863,610.28,610.2,610.28,610.863,0.899,Arabic acoustic CTC forced alignment
+124,613.643,613.604,613.42,613.36,613.643,0.642,Arabic acoustic CTC forced alignment
+125,618.843,618.62,618.62,618.62,618.843,0.924,Arabic acoustic CTC forced alignment
+126,623.123,623.108,623.0,622.68,623.123,0.904,Arabic acoustic CTC forced alignment
+127,629.103,629.06,628.78,628.28,629.103,0.94,Arabic acoustic CTC forced alignment
+128,632.583,632.04,632.24,632.04,632.583,0.892,Arabic acoustic CTC forced alignment
+129,639.103,639.04,638.68,639.04,639.103,0.869,Arabic acoustic CTC forced alignment
+130,643.643,643.62,643.38,642.5,643.643,0.742,Arabic acoustic CTC forced alignment
+131,646.743,646.44,646.66,646.44,646.743,0.928,Arabic acoustic CTC forced alignment
+132,652.603,652.548,652.3,651.8,652.603,0.861,Arabic acoustic CTC forced alignment
+133,659.383,659.3,658.26,658.22,659.383,0.78,Arabic acoustic CTC forced alignment
+134,667.383,667.396,667.1,666.74,667.383,0.772,Arabic acoustic CTC forced alignment
+135,670.703,670.56,670.56,670.56,670.703,0.664,Arabic acoustic CTC forced alignment
+136,677.983,677.764,677.18,676.68,677.983,0.618,Arabic acoustic CTC forced alignment

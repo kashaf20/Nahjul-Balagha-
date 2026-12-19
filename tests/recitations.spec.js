@@ -24,6 +24,12 @@ test('timings belong to the supplied recording and preserve all text and instruc
  expect(activeCueAt(track.lines,0)).toBe(-1);
  for(const id of [1,2,18,20,75,107,113,119,136])expect(activeCueAt(track.lines,track.lines[id-1].start+.05)).toBe(id-1);
  expect(activeCueAt(track.lines,690)).toBe(-1);
+ // Acoustic checkpoints guard against restoring the earlier pause-based map.
+ expect(track.timing.revision).toBe(2);
+ expect(track.lines[21].start).toBeCloseTo(117.16,1);
+ expect(track.lines[51].start).toBeCloseTo(252.80,1);
+ expect(track.lines[97].start).toBeCloseTo(463.32,1);
+ expect(track.lines[121].start).toBeCloseTo(604.52,1);
 });
 
 test('home and navigation open recitations without downloading audio on the homepage',async({page})=>{

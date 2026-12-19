@@ -45,3 +45,5 @@
 }
 @media(max-width:380px){.home-recitations{padding:23px 15px}.recitation-card{gap:9px;padding:11px}.recitation-card-art{width:48px;height:55px;font-size:18px}.recitation-card-copy strong{font-size:12px}.recitation-card-copy small{font-size:9px}.recitation-card-play{width:29px;height:29px}.recitation-hero h1{font-size:27px}.recitation-arabic-title{font-size:39px}.recitation-metadata{gap:8px;font-size:9px}.recitation-verse{padding-left:19px;padding-right:19px}.recitation-lines{width:calc(100% - 24px)}.recitation-player{padding-left:11px;padding-right:11px}.recitation-player-controls{gap:1px}.recitation-player-controls .recitation-play-toggle{width:41px;height:41px}.recitation-setting-tiles>button>span:not([lang]){font-size:10px}.recitation-settings{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){.recitation-spinner{animation:none}.recitation-verse{transition:none}}
+@media(max-width:700px){.recitation-player{bottom:calc(9px + env(safe-area-inset-bottom,0px))}.recitation-resume-follow{bottom:calc(130px + env(safe-area-inset-bottom,0px))}}
+.recitation-verse{transition:border-color .12s}

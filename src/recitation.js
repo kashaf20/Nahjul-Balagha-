@@ -1,4 +1,4 @@
-export const ashura={id:'ziyarat-ashura',title:'Ziyarat Ashura · Imam Hussain (AS)',arabicTitle:'زيارة عاشوراء',reciter:'Ali Fani',duration:700.63,audio:'audio/ziyarat-ashura-ali-fani.mp3',data:'data/recitations/ziyarat-ashura.json'};
+export const ashura={id:'ziyarat-ashura',title:'Ziyarat Ashura · Imam Hussain (AS)',arabicTitle:'زيارة عاشوراء',reciter:'Ali Fani',duration:700.63,audio:'audio/ziyarat-ashura-ali-fani.mp3',data:'data/recitations/ziyarat-ashura.json?timing=2'};
 export const formatAudioTime=value=>{const seconds=Math.max(0,Math.floor(Number(value)||0));return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`};
 export function activeCueAt(lines,time){
  let low=0,high=lines.length-1,result=-1;
