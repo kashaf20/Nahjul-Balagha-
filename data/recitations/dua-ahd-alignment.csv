@@ -1,81 +1,82 @@
-line,start,end,spoken_end,confidence,note
-1,7.223,12.142,10.883,0.795,Arabic acoustic CTC forced alignment
-2,12.142,16.662,15.223,0.921,Arabic acoustic CTC forced alignment
-3,16.662,21.462,20.423,0.732,Arabic acoustic CTC forced alignment
-4,21.462,28.522,26.203,0.894,Arabic acoustic CTC forced alignment
-5,28.522,33.603,31.283,0.665,Arabic acoustic CTC forced alignment
-6,33.603,38.583,37.482,0.902,Arabic acoustic CTC forced alignment
-7,38.583,44.463,43.262,0.848,Arabic acoustic CTC forced alignment
-8,44.463,51.043,49.162,0.983,Arabic acoustic CTC forced alignment
-9,51.043,58.443,57.462,0.774,Arabic acoustic CTC forced alignment
-10,58.443,63.663,62.662,0.843,Arabic acoustic CTC forced alignment
-11,63.663,67.523,66.662,0.869,Arabic acoustic CTC forced alignment
-12,67.523,73.562,71.602,0.678,Arabic acoustic CTC forced alignment
-13,73.562,83.443,82.282,0.924,Arabic acoustic CTC forced alignment
-14,83.443,92.403,91.182,0.879,Arabic acoustic CTC forced alignment
-15,92.403,98.403,96.422,0.915,Arabic acoustic CTC forced alignment
-16,98.403,104.502,102.742,0.82,Arabic acoustic CTC forced alignment
-17,104.502,110.722,108.562,0.813,Arabic acoustic CTC forced alignment
-18,110.722,118.383,117.402,0.719,Arabic acoustic CTC forced alignment
-19,118.383,126.222,124.942,0.581,Arabic acoustic CTC forced alignment
-20,126.222,144.123,143.523,0.803,Arabic acoustic CTC forced alignment
-21,144.123,153.702,152.363,0.554,Arabic acoustic CTC forced alignment
-22,153.702,159.782,159.723,0.867,Arabic acoustic CTC forced alignment
-23,159.782,166.282,164.523,0.726,Arabic acoustic CTC forced alignment
-24,166.282,170.282,168.843,0.96,Arabic acoustic CTC forced alignment
-25,170.282,174.222,173.002,0.925,Arabic acoustic CTC forced alignment
-26,174.222,177.542,176.983,0.814,Arabic acoustic CTC forced alignment
-27,177.542,182.662,181.943,0.878,Arabic acoustic CTC forced alignment
-28,182.662,186.462,185.983,0.906,Arabic acoustic CTC forced alignment
-29,186.462,196.162,196.183,0.874,Arabic acoustic CTC forced alignment
-30,196.162,204.142,202.583,0.883,Arabic acoustic CTC forced alignment
-31,204.142,206.742,206.562,0.855,Arabic acoustic CTC forced alignment
-32,206.742,213.862,212.782,0.733,Arabic acoustic CTC forced alignment
-33,213.862,220.082,218.463,0.934,Arabic acoustic CTC forced alignment
-34,220.082,223.722,223.343,0.861,Arabic acoustic CTC forced alignment
-35,223.722,230.282,229.403,0.515,Arabic acoustic CTC forced alignment
-36,230.282,237.982,236.543,0.8,Arabic acoustic CTC forced alignment
-37,237.982,242.202,240.963,0.757,Arabic acoustic CTC forced alignment
-38,242.202,245.322,244.502,0.86,Arabic acoustic CTC forced alignment
-39,245.322,250.162,248.803,0.708,Arabic acoustic CTC forced alignment
-40,250.162,255.882,254.343,0.789,Arabic acoustic CTC forced alignment
-41,255.882,268.902,267.863,0.882,Arabic acoustic CTC forced alignment
-42,268.902,275.822,274.882,0.982,Arabic acoustic CTC forced alignment
-43,275.822,279.022,278.202,0.887,Arabic acoustic CTC forced alignment
-44,279.022,282.562,281.743,0.852,Arabic acoustic CTC forced alignment
-45,282.562,292.162,290.423,0.751,Arabic acoustic CTC forced alignment
-46,292.162,297.803,296.262,0.644,Arabic acoustic CTC forced alignment
-47,297.803,302.183,300.803,0.827,Arabic acoustic CTC forced alignment
-48,302.183,307.782,307.403,0.726,Arabic acoustic CTC forced alignment
-49,307.782,311.382,310.942,0.954,Arabic acoustic CTC forced alignment
-50,311.382,314.962,313.783,0.569,Arabic acoustic CTC forced alignment
-51,314.962,318.602,317.262,0.465,Arabic acoustic CTC forced alignment
-52,318.602,322.462,321.923,0.784,Arabic acoustic CTC forced alignment
-53,322.462,325.743,325.343,0.663,Arabic acoustic CTC forced alignment
-54,325.743,329.262,328.163,0.73,Arabic acoustic CTC forced alignment
-55,329.262,333.923,333.363,0.809,Arabic acoustic CTC forced alignment
-56,333.923,337.542,337.083,0.885,Arabic acoustic CTC forced alignment
-57,337.542,342.402,341.863,0.863,Arabic acoustic CTC forced alignment
-58,342.402,346.562,345.683,0.773,Arabic acoustic CTC forced alignment
-59,346.562,350.183,349.562,0.812,Arabic acoustic CTC forced alignment
-60,350.183,354.863,354.423,0.87,Arabic acoustic CTC forced alignment
-61,354.863,358.042,357.463,0.999,Arabic acoustic CTC forced alignment
-62,358.042,361.683,361.262,0.907,Arabic acoustic CTC forced alignment
-63,361.683,361.683,,,Not recited; preserved in reading
-64,361.683,369.502,368.762,0.712,Arabic acoustic CTC forced alignment
-65,369.502,374.923,374.762,0.884,Arabic acoustic CTC forced alignment
-66,374.923,380.582,380.062,0.823,Arabic acoustic CTC forced alignment
-67,380.582,387.022,386.702,0.745,Arabic acoustic CTC forced alignment
-68,387.022,393.743,393.322,0.739,Arabic acoustic CTC forced alignment
-69,393.743,402.662,402.223,0.872,Arabic acoustic CTC forced alignment
-70,402.662,407.782,407.683,0.843,Arabic acoustic CTC forced alignment
-71,407.782,417.282,414.442,0.907,Arabic acoustic CTC forced alignment
-72,417.282,425.683,425.123,0.94,Arabic acoustic CTC forced alignment
-73,425.683,430.722,429.583,0.867,Arabic acoustic CTC forced alignment
-74,430.722,439.442,437.723,0.893,Arabic acoustic CTC forced alignment
-75,439.442,444.402,443.002,0.853,Arabic acoustic CTC forced alignment
-76,444.402,452.702,451.343,0.762,Arabic acoustic CTC forced alignment
-77,452.702,457.082,456.543,0.749,Arabic acoustic CTC forced alignment
-78,457.082,465.683,464.423,0.943,Arabic acoustic CTC forced alignment
-79,465.683,474.282,470.403,0.727,Arabic acoustic CTC forced alignment
-80,474.282,507.783,507.783,0.748,"Three repetitions, same supplied line"
+line,start,end,spoken_end,acoustic_confidence,asr_estimate,word_attention_estimate,note
+opening,0.683,7.223,5.403,0.899,0,0,Bismillah recited before the supplied Dua text; same Arabic and translation as the supplied Ashura opening
+1,7.223,12.142,10.883,0.795,6.62,6.723,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+2,12.142,16.662,15.223,0.921,11.86,10.943,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+3,16.662,21.462,20.423,0.732,16.0,15.303,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+4,21.462,28.522,26.203,0.894,21.0,20.083,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+5,28.522,33.603,31.283,0.665,26.52,27.083,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+6,33.603,38.583,37.482,0.902,32.66,33.103,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+7,38.583,44.463,43.262,0.848,37.18,37.203,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+8,44.463,51.043,49.162,0.983,43.4,43.503,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+9,51.043,58.443,57.462,0.774,50.62,50.623,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+10,58.443,63.663,62.662,0.843,58.4,57.943,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+11,63.663,67.523,66.662,0.869,64.56,62.723,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+12,67.523,73.562,71.602,0.678,67.36,67.263,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+13,73.562,83.443,82.282,0.924,72.44,73.323,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+14,83.443,92.403,91.182,0.879,82.82,82.943,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+15,92.403,98.403,96.422,0.915,91.44,91.763,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+16,98.403,104.502,102.742,0.82,97.48,97.423,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+17,104.502,110.722,108.562,0.813,103.3,104.263,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+18,110.722,118.383,117.402,0.719,110.36,110.222,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+19,118.383,126.222,124.942,0.581,117.78,118.042,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+20,126.222,144.123,143.523,0.803,124.68,125.722,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+21,144.123,153.702,152.363,0.554,143.54,142.942,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+22,153.702,159.782,159.723,0.867,152.12,153.202,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+23,159.782,166.282,164.523,0.726,159.12,159.262,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+24,166.282,170.282,168.843,0.96,164.88,165.002,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+25,170.282,174.222,173.002,0.925,169.2,169.242,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+26,174.222,177.542,176.983,0.814,173.76,173.842,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+27,177.542,182.662,181.943,0.878,176.98,177.042,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+28,182.662,186.462,185.983,0.906,183.34,182.462,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+29,186.462,196.162,196.183,0.874,186.14,186.142,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+30,196.162,204.142,202.583,0.883,195.2,194.342,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+31,204.142,206.742,206.562,0.855,203.2,203.642,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+32,206.742,213.862,212.782,0.733,207.52,206.702,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+33,213.862,220.082,218.463,0.934,213.2,212.802,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+34,220.082,223.722,223.343,0.861,219.4,218.702,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+35,223.722,230.282,229.403,0.515,223.54,223.542,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+36,230.282,237.982,236.543,0.8,230.2,229.782,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+37,237.982,242.202,240.963,0.757,237.86,237.202,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+38,242.202,245.322,244.502,0.86,242.2,241.582,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+39,245.322,250.162,248.803,0.708,245.2,245.262,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+40,250.162,255.882,254.343,0.789,251.04,248.802,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+41,255.882,268.902,267.863,0.882,254.64,255.382,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+42,268.902,275.822,274.882,0.982,267.68,267.762,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+43,275.822,279.022,278.202,0.887,274.92,274.942,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+44,279.022,282.562,281.743,0.852,278.58,278.582,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+45,282.562,292.162,290.423,0.751,281.76,282.062,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+46,292.162,297.803,296.262,0.644,291.56,290.482,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+47,297.803,302.183,300.803,0.827,297.06,296.942,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+48,302.183,307.782,307.403,0.726,301.94,301.762,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+49,307.782,311.382,310.942,0.954,306.72,307.282,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+50,311.382,314.962,313.783,0.569,311.0,310.982,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+51,314.962,318.602,317.262,0.465,314.78,314.622,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+52,318.602,322.462,321.923,0.784,318.12,318.102,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+53,322.462,325.743,325.343,0.663,321.8,321.322,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+54,325.743,329.262,328.163,0.73,325.6,325.622,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+55,329.262,333.923,333.363,0.809,329.0,329.162,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+56,333.923,337.542,337.083,0.885,332.72,333.423,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+57,337.542,342.402,341.863,0.863,337.08,337.103,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+58,342.402,346.562,345.683,0.773,341.86,342.463,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+59,346.562,350.183,349.562,0.812,346.36,346.083,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+60,350.183,354.863,354.423,0.87,350.08,350.263,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+61,354.863,358.042,357.463,0.999,354.42,354.423,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+62,358.042,361.683,361.262,0.907,356.72,357.542,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+63,361.683,361.683,,,,,Not recited; preserved in reading
+64,361.683,369.502,368.762,0.712,361.3,361.262,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+65,369.502,374.923,374.762,0.884,369.1,369.182,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+66,374.923,380.582,380.062,0.823,374.8,374.802,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+67,380.582,387.022,386.702,0.745,380.08,380.082,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+68,387.022,393.743,393.322,0.739,386.62,386.682,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+69,393.743,402.662,402.223,0.872,393.36,393.362,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+70,402.662,407.782,407.683,0.843,402.22,402.162,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+71,407.782,417.282,414.442,0.907,407.7,407.722,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+72,417.282,425.683,425.123,0.94,416.72,415.442,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+73,425.683,430.722,429.583,0.867,425.18,425.183,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+74,430.722,439.442,437.723,0.893,430.58,430.003,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+75,439.442,444.402,443.002,0.853,437.72,438.283,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+76,444.402,452.702,451.343,0.762,442.62,443.683,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+77,452.702,457.082,456.543,0.749,452.18,452.202,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+78,457.082,465.683,464.423,0.943,456.98,456.782,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+79,465.683,474.282,470.403,0.727,465.82,465.462,Arabic acoustic CTC onset reviewed against independent transcription; word estimates may include silence
+80,474.282,507.783,507.783,0.748,494.78,473.782,"Three repetitions, same supplied line"

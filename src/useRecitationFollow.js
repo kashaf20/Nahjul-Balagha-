@@ -5,6 +5,7 @@ import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 export default function useRecitationFollow({enabled,playing,lineId,verseRefs,mainRef,seekVersion,follow,layoutKey,blocked}){
  const [suspended,setSuspended]=useState(false);
  const latest=useRef(null),animation=useRef(null),resumeTimer=useRef(null),scheduled=useRef(null),previousSeek=useRef(seekVersion),wasPlaying=useRef(false);
+ const revealedOnArrival=useRef(false);
  latest.current={enabled,playing,lineId,follow,blocked,suspended};
  const cancelAnimation=useCallback(()=>{
   if(animation.current){cancelAnimationFrame(animation.current.frame);document.documentElement.style.scrollBehavior=animation.current.previousBehavior;animation.current=null}
@@ -55,6 +56,9 @@ export default function useRecitationFollow({enabled,playing,lineId,verseRefs,ma
   const explicit=previousSeek.current!==seekVersion,restarted=playing&&!wasPlaying.current;
   previousSeek.current=seekVersion;wasPlaying.current=playing;
   if(!enabled||blocked){cancelAnimation();return}
+  // Returning from the mini player must reveal the listening position even
+  // when paused or Follow is off. Wait until the fetched text is mounted.
+  if(lineId&&!revealedOnArrival.current){revealedOnArrival.current=true;moveToLine(true);return}
   if(explicit||restarted){clearResume();if(suspended)setSuspended(false)}
   if(lineId&&(explicit||(playing&&follow&&(!suspended||restarted))))moveToLine();
  },[enabled,playing,lineId,seekVersion,follow,layoutKey,blocked,suspended,moveToLine,cancelAnimation,clearResume]);

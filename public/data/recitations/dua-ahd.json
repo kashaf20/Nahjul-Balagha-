@@ -893,7 +893,7 @@
     0.0
   ],
   "timing": {
-    "revision": 1,
+    "revision": 2,
     "method": "Arabic acoustic CTC forced alignment against the supplied text, with reviewed omitted salutation and three closing repetitions",
     "acousticModel": "jonatasgrosman/wav2vec2-large-xlsr-53-arabic",
     "frameSeconds": 0.02,
@@ -906,6 +906,18 @@
     "unrecitedLineIds": [
       63
     ],
-    "closingRepeatCount": 3
+    "closingRepeatCount": 3,
+    "openingStart": 0.683,
+    "openingSpokenEnd": 5.403,
+    "review": "Cross-checked with an independent Arabic Whisper transcription, word attention alignment and waveform onset checks. Supplied Dua line IDs preserved; opening Bismillah now has its own cue."
+  },
+  "opening": {
+    "arabic": "بِسْمِ اللهِ الرّحْمٰنِ الرّحِیْمِ",
+    "transliteration": "bismillahi alrrahmani alrraheemi",
+    "translation": "In the name of Allah, the Most Merciful, the Most Compassionate",
+    "id": "opening",
+    "start": 0.683,
+    "end": 7.223,
+    "spokenEnd": 5.403
   }
 }

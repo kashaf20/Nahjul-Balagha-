@@ -1,5 +1,16 @@
 @font-face{font-family:Manrope;src:url('/fonts/manrope-latin-variable.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
 :root{font-family:Manrope,Arial,sans-serif;background:#fff;color:#101012}
+/* Consistent, quiet scrollbars for the document, drawers and nested lists. */
+:root{--scroll-thumb:#9b9ba4;--scroll-thumb-hover:#73737d}
+:root:has(.app.sepia){--scroll-thumb:#b6a589;--scroll-thumb-hover:#8e795c}
+:root:has(.app.gray){--scroll-thumb:#93939f;--scroll-thumb-hover:#6d6d79}
+:root:has(.app.dark){--scroll-thumb:#61616d;--scroll-thumb-hover:#92929e}
+*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:999px}
+*::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
+*::-webkit-scrollbar-corner{background:transparent}
 .app{--bg:#fff;--surface:#fff;--surface-alt:#f4f4f7;--ink:#101012;--muted:#7b7b83;--line:#e2e2e6;--primary:#111113;--primary-soft:#ededf0;--paper:#fff;--gold:#9a8050;font-family:Manrope,Arial,sans-serif;font-size:15px;line-height:1.65;background:var(--bg);color:var(--ink)}
 .app.sepia{--bg:#f7efdf;--surface:#fcf6ea;--surface-alt:#eee4d2;--ink:#332b22;--muted:#847767;--line:#ded1bc;--primary:#332b22;--primary-soft:#e5d9c4;--paper:#fcf6ea}
 .app.gray{--bg:#dedee1;--surface:#e8e8eb;--surface-alt:#cfcfd4;--ink:#202024;--muted:#66666e;--line:#bdbdc5;--primary:#252529;--primary-soft:#c6c6cd;--paper:#e8e8eb}
