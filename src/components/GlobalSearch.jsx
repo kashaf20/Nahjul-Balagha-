@@ -1,16 +1,16 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Search,ArrowUpRight,BookOpen,X} from 'lucide-react';
 import {matches} from '../experience.js';
-import {ashura} from '../recitation.js';
-const recitationResult={...ashura,kind:'recitation',type:'Recitations',number:0,topic:'Ziyarat',text:'زيارة عاشوراء Ali Fani',desc:'Ali Fani · Arabic, transliteration & English · with audio'};
+import {recitations} from '../recitation.js';
+const recitationResults=recitations.map((track,index)=>({...track,kind:'recitation',type:'Recitations',number:index,topic:track.kind,text:`${track.arabicTitle} ${track.reciter} ${track.id==='dua-ahd'?'Dua Ahad':''}`,desc:'Ali Fani · Arabic, transliteration & English · with audio'}));
 export default function GlobalSearch({entries,onClose,open,navigate,initialQuery=''}){
  const [query,setQuery]=useState(initialQuery),[filter,setFilter]=useState('Everything'),[selected,setSelected]=useState(0);
  const input=useRef(null),dialog=useRef(null),previous=useRef(document.activeElement);
- const results=useMemo(()=>[...((filter==='Everything'||filter==='Recitations')&&matches(recitationResult,query)?[recitationResult]:[]),...entries.filter(e=>(filter==='Everything'||e.type===filter)&&matches(e,query))].slice(0,30),[query,filter,entries]);
+ const results=useMemo(()=>[...((filter==='Everything'||filter==='Recitations')?recitationResults.filter(track=>matches(track,query)):[]),...entries.filter(e=>(filter==='Everything'||e.type===filter)&&matches(e,query))].slice(0,30),[query,filter,entries]);
  const isPdf=filter==='PDFs';
  useEffect(()=>{const old=document.body.style.overflow;document.body.style.overflow='hidden';input.current?.focus();return()=>{document.body.style.overflow=old;previous.current?.focus()}},[]);
  useEffect(()=>{setSelected(0);const list=dialog.current?.querySelector('.global-results');if(list)list.scrollTop=0},[query,filter]);
- const choose=entry=>{onClose();entry?.kind==='recitation'?navigate('Ziyarat Ashura'):entry?open(entry):navigate('Source book')};
+ const choose=entry=>{onClose();entry?.kind==='recitation'?navigate(entry.destination):entry?open(entry):navigate('Source book')};
  const keydown=e=>{
   if(e.key==='Escape'){e.preventDefault();onClose()}
   if(e.key==='ArrowDown'){e.preventDefault();setSelected(n=>Math.max(0,Math.min(n+1,(isPdf?1:results.length)-1)))}

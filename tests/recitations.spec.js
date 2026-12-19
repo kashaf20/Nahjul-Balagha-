@@ -35,7 +35,7 @@ test('timings belong to the supplied recording and preserve all text and instruc
 test('home and navigation open recitations without downloading audio on the homepage',async({page})=>{
  const requests=[];page.on('request',request=>{if(request.url().endsWith('.mp3'))requests.push(request.url())});
  await page.goto('/');await expect(page.locator('.home-recitations')).toBeVisible();expect(requests).toHaveLength(0);
- await page.locator('.home-recitations .recitation-card').click();
+ await page.locator('.home-recitations .recitation-card').filter({hasText:'Ziyarat Ashura'}).click();
  await expect(page).toHaveURL(/#\/recitations\/ziyarat-ashura$/);await expect(page.locator('.recitation-line-item')).toHaveCount(136);
  await expect(audio(page)).toHaveJSProperty('paused',true);
 });

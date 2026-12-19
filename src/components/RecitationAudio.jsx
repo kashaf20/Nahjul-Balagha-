@@ -1,50 +1,66 @@
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
-import {ashura,activeCueAt,recitationDefaults} from '../recitation.js';
+import {ashura,getRecitation,progressKeyFor,activeCueAt,recitationDefaults} from '../recitation.js';
 import {readStored,saveStored} from '../study.js';
 const AudioContext=createContext(null);
-const progressKey='nahjul-ashura-progress-v1',preferencesKey='nahjul-recitation-preferences-v1';
+const preferencesKey='nahjul-recitation-preferences-v1';
 export const useRecitation=()=>useContext(AudioContext);
 export function RecitationAudioProvider({children}){
  const [data,setData]=useState(null),[selected,setSelected]=useState(false),[loading,setLoading]=useState(false),[error,setError]=useState('');
+ const [track,setTrack]=useState(ashura);
  const [playing,setPlaying]=useState(false),[time,setTime]=useState(0),[duration,setDuration]=useState(ashura.duration),[buffering,setBuffering]=useState(false),[activeIndex,setActiveIndex]=useState(-1);
  const [preferences,setPreferences]=useState(()=>({...recitationDefaults,...readStored(preferencesKey,{})}));
  const [rate,setRateState]=useState(()=>{const value=readStored('nahjul-recitation-rate',1);return [.5,.75,1,1.25,1.5,2].includes(value)?value:1});
  const [volume,setVolumeState]=useState(()=>Math.max(0,Math.min(1,Number(readStored('nahjul-recitation-volume',1))))),[muted,setMuted]=useState(false);
  const [settingsOpen,setSettingsOpen]=useState(false),[focus,setFocus]=useState(false),[seekVersion,setSeekVersion]=useState(0);
- const audioRef=useRef(null),dataRef=useRef(null),promiseRef=useRef(null),preferencesRef=useRef(preferences),loopLine=useRef(0),lastWrite=useRef(0);
+ const audioRef=useRef(null),dataRef=useRef(null),cache=useRef(new Map()),promises=useRef(new Map()),trackRef=useRef(null),preferencesRef=useRef(preferences),loopLine=useRef(0),lastWrite=useRef(0);
  const activeRef=useRef(-1),displayTime=useRef(0);
- const pendingTime=useRef(Math.max(0,Math.min(ashura.duration-1,Number(readStored(progressKey,{time:0}).time)||0))),restored=useRef(false);
- const persist=useCallback(()=>{const audio=audioRef.current;if(audio&&restored.current)saveStored(progressKey,{time:audio.ended?0:audio.currentTime,updatedAt:new Date().toISOString()})},[]);
+ const pendingTime=useRef(0),restored=useRef(false);
+ const persist=useCallback(()=>{const audio=audioRef.current;if(audio&&restored.current&&trackRef.current)saveStored(progressKeyFor(trackRef.current.id),{time:audio.ended?0:audio.currentTime,updatedAt:new Date().toISOString()})},[]);
  const updateActive=useCallback(position=>{const next=activeCueAt(dataRef.current?.lines||[],position);if(next!==activeRef.current){activeRef.current=next;flushSync(()=>setActiveIndex(next))}},[]);
- const ensureData=useCallback(()=>{
-  setSelected(true);
-  if(dataRef.current)return Promise.resolve(dataRef.current);
-  if(promiseRef.current)return promiseRef.current;
-  setLoading(true);setError('');
-  promiseRef.current=fetch(import.meta.env.BASE_URL+ashura.data,{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Text unavailable');return response.json()}).then(value=>{
+ const loadData=useCallback((id=ashura.id)=>{
+  const target=getRecitation(id);if(!target)return Promise.resolve(null);
+  if(cache.current.has(id))return Promise.resolve(cache.current.get(id));
+  if(promises.current.has(id))return promises.current.get(id);
+  const promise=fetch(import.meta.env.BASE_URL+target.data,{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Text unavailable');return response.json()}).then(value=>{
    if(!Array.isArray(value.lines)||!value.lines.length||value.lines.some(line=>!Number.isFinite(line.start)))throw Error('Timing unavailable');
-   dataRef.current=value;setData(value);updateActive(audioRef.current?.currentTime||0);setLoading(false);return value;
-  }).catch(()=>{setLoading(false);setError('The recitation text could not be loaded. Please try again.');return null}).finally(()=>{promiseRef.current=null});
-  return promiseRef.current;
- },[updateActive]);
+   cache.current.set(id,value);return value;
+  }).catch(()=>null).finally(()=>promises.current.delete(id));
+  promises.current.set(id,promise);return promise;
+ },[]);
+ const activate=useCallback((id=ashura.id)=>{
+  const target=getRecitation(id);if(!target)return;
+  setSelected(true);
+  if(trackRef.current?.id===id)return;
+  const audio=audioRef.current;audio.pause();persist();restored.current=false;trackRef.current=target;setTrack(target);
+  dataRef.current=cache.current.get(id)||null;setData(dataRef.current);setLoading(!dataRef.current);setError('');setPlaying(false);setBuffering(false);setFocus(false);loopLine.current=0;
+  pendingTime.current=Math.max(0,Math.min(target.duration-1,Number(readStored(progressKeyFor(id),{time:0}).time)||0));
+  displayTime.current=pendingTime.current;setTime(pendingTime.current);setDuration(target.duration);updateActive(pendingTime.current);setSeekVersion(v=>v+1);
+  audio.src=import.meta.env.BASE_URL+target.audio;audio.preload='metadata';audio.load();
+  loadData(id).then(value=>{if(trackRef.current?.id!==id)return;dataRef.current=value;setData(value);setLoading(false);if(!value)setError('The recitation text could not be loaded. Please try again.');updateActive(restored.current?audio.currentTime:pendingTime.current)});
+ },[loadData,persist,updateActive]);
+ const ensureData=useCallback((id=ashura.id)=>{
+  if(!trackRef.current)activate(id);
+  return loadData(id).then(value=>{if(trackRef.current?.id===id&&value&&dataRef.current!==value){dataRef.current=value;setData(value);setLoading(false);setError('');updateActive(restored.current?audioRef.current.currentTime:pendingTime.current)}return value});
+ },[activate,loadData,updateActive]);
  const seek=useCallback(value=>{
-  const audio=audioRef.current,target=Math.max(0,Math.min(Number(value)||0,Number.isFinite(audio?.duration)?audio.duration:ashura.duration));
+  const audio=audioRef.current,target=Math.max(0,Math.min(Number(value)||0,Number.isFinite(audio?.duration)?audio.duration:trackRef.current?.duration||ashura.duration));
   pendingTime.current=target;if(audio?.readyState>=1){audio.currentTime=target;restored.current=true}
   displayTime.current=target;setTime(target);updateActive(target);setSeekVersion(version=>version+1);
   const index=activeCueAt(dataRef.current?.lines||[],target);if(index>=0)loopLine.current=index;
   persist();
  },[persist,updateActive]);
- const play=useCallback(()=>{
-  ensureData();setError('');const audio=audioRef.current;if(!audio)return;
+ const play=useCallback((id)=>{
+  const requested=typeof id==='string'?id:trackRef.current?.id||ashura.id;activate(requested);setError('');const audio=audioRef.current;if(!audio)return;
   if(audio.ended)seek(0);
-  const promise=audio.play();promise?.catch(()=>{setBuffering(false);setError('Audio could not start. Tap Play to try again.')});
- },[ensureData,seek]);
+  const promise=audio.play();promise?.catch(error=>{if(error.name==='AbortError'||trackRef.current?.id!==requested)return;setBuffering(false);setError('Audio could not start. Tap Play to try again.')});
+ },[activate,seek]);
  const pause=useCallback(()=>{audioRef.current?.pause();persist()},[persist]);
- const playLine=useCallback((index,shouldPlay=true)=>{
-  const lines=dataRef.current?.lines||[],line=lines[Math.max(0,Math.min(lines.length-1,index))];if(!line)return;
+ const playLine=useCallback((index,shouldPlay=true,id=trackRef.current?.id||ashura.id)=>{
+  activate(id);const lines=dataRef.current?.lines||[],line=lines[Math.max(0,Math.min(lines.length-1,index))];if(!line||line.spoken===false)return;
   seek(line.start);if(shouldPlay)play();
- },[seek,play]);
+ },[activate,seek,play]);
+ const dismiss=useCallback(()=>{audioRef.current?.pause();persist();setSelected(false);setSettingsOpen(false);setFocus(false)},[persist]);
  const updatePreferences=useCallback(changes=>setPreferences(previous=>{const next={...previous,...changes};preferencesRef.current=next;saveStored(preferencesKey,next);if(changes.repeat==='line'){const lines=dataRef.current?.lines||[],now=audioRef.current?.currentTime||0;loopLine.current=now>=lines.at(-1)?.end?lines.length-1:Math.max(0,activeCueAt(lines,now));}return next}),[]);
  const setRate=useCallback(value=>{setRateState(value);saveStored('nahjul-recitation-rate',value)},[]);
  const setVolume=useCallback(value=>{const next=Math.max(0,Math.min(1,value));setVolumeState(next);setMuted(next===0);saveStored('nahjul-recitation-volume',next)},[]);
@@ -69,6 +85,6 @@ export function RecitationAudioProvider({children}){
  },[playing,syncTime]);
  useEffect(()=>{const visibility=()=>{if(document.hidden)persist();else syncTime(true)};window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',visibility);return()=>{persist();window.removeEventListener('pagehide',persist);document.removeEventListener('visibilitychange',visibility)}},[persist,syncTime]);
  const onMetadata=()=>{const audio=audioRef.current;if(Number.isFinite(audio.duration))setDuration(audio.duration);if(!restored.current){audio.currentTime=pendingTime.current;displayTime.current=pendingTime.current;setTime(pendingTime.current);updateActive(pendingTime.current);restored.current=true}audio.playbackRate=rate;audio.volume=volume;audio.muted=muted};
- const value=useMemo(()=>({data,selected,loading,error,playing,time,duration,buffering,preferences,rate,volume,muted,activeIndex,settingsOpen,focus,seekVersion,audioRef,ensureData,play,pause,seek,playLine,updatePreferences,setRate,setVolume,setMuted,setSettingsOpen,setFocus}),[data,selected,loading,error,playing,time,duration,buffering,preferences,rate,volume,muted,activeIndex,settingsOpen,focus,seekVersion,ensureData,play,pause,seek,playLine,updatePreferences,setRate,setVolume]);
- return <AudioContext.Provider value={value}>{children}<audio id="recitation-audio" ref={audioRef} src={import.meta.env.BASE_URL+ashura.audio} preload={selected?'metadata':'none'} onLoadedMetadata={onMetadata} onTimeUpdate={syncTime} onPlay={()=>setPlaying(true)} onPlaying={()=>{setPlaying(true);setBuffering(false);setError('')}} onPause={()=>{setPlaying(false);setBuffering(false);persist()}} onWaiting={()=>setBuffering(true)} onCanPlay={()=>setBuffering(false)} onSeeking={syncTime} onSeeked={syncTime} onRateChange={syncTime} onEnded={()=>{setPlaying(false);setBuffering(false);persist()}} onError={()=>{if(selected){setPlaying(false);setBuffering(false);setError('The audio is unavailable. Check your connection and try again.')}}}/></AudioContext.Provider>;
+ const value=useMemo(()=>({track,data,selected,loading,error,playing,time,duration,buffering,preferences,rate,volume,muted,activeIndex,settingsOpen,focus,seekVersion,audioRef,ensureData,loadData,play,pause,seek,playLine,dismiss,updatePreferences,setRate,setVolume,setMuted,setSettingsOpen,setFocus}),[track,data,selected,loading,error,playing,time,duration,buffering,preferences,rate,volume,muted,activeIndex,settingsOpen,focus,seekVersion,ensureData,loadData,play,pause,seek,playLine,dismiss,updatePreferences,setRate,setVolume]);
+ return <AudioContext.Provider value={value}>{children}<audio id="recitation-audio" ref={audioRef} preload={selected?'metadata':'none'} onLoadedMetadata={onMetadata} onTimeUpdate={syncTime} onPlay={()=>setPlaying(true)} onPlaying={()=>{setPlaying(true);setBuffering(false);setError('')}} onPause={()=>{setPlaying(false);setBuffering(false);persist()}} onWaiting={()=>setBuffering(true)} onCanPlay={()=>setBuffering(false)} onSeeking={syncTime} onSeeked={syncTime} onRateChange={syncTime} onEnded={()=>{setPlaying(false);setBuffering(false);persist()}} onError={()=>{if(selected){setPlaying(false);setBuffering(false);setError('The audio is unavailable. Check your connection and try again.')}}}/></AudioContext.Provider>;
 }

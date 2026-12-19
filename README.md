@@ -42,7 +42,15 @@ The importer is intentionally specific to this edition and asserts expected coun
 
 The interface provides pagination, exact numbered-reference search, full-text collection search, source-book search, bookmarks, text-size controls, deep links and dark mode. Bookmarks and theme preferences use localStorage. Data is loaded as separate static JSON assets. Deploy the `dist/` folder to a static host with compression enabled.
 
-Authenticated accounts, an editorial admin system, database storage and audio remain outside this frontend implementation.
+Authenticated accounts, an editorial admin system and database storage remain outside this frontend implementation.
+
+## Recitation audio
+
+Ziyarat Ashura and Dua Ahd use the supplied Ali Fani recordings, Arabic text, transliteration and English translation. Their manifests live in `public/data/recitations/`; source text and alignment audits are in `data/recitations/`. Timings come from local Arabic acoustic alignment, with reviewed recording differences. Dua Ahd preserves all 80 supplied lines: line 63 is not recited in this recording and is marked accordingly; the final line stays active through all three repetitions. The opening Bismillah is an audio introduction before the supplied Dua text starts.
+
+One persistent audio element serves both tracks. Playback continues across internal navigation with a compact bottom player, pause/resume, expanded controls and a link back to the current recitation. Selecting another page does not replace the active recording. Explicit playback switches tracks and saves separate listening positions in localStorage. Reload restores the selected recitation's position paused. Preferences are shared across tracks; audio downloads are available from Reading Settings. No audio downloads on the homepage until a recitation is opened.
+
+Highlighting follows the native media clock on each animation frame, including seeks and playback-speed changes. Follow scrolls the current Arabic line into the space between the header and transport. Manual touch/wheel scrolling pauses Follow briefly, with a return-to-line button. Reading settings offer four themes, Arabic font/size, brightness, transliteration, translation and focus mode, with a sidebar on desktop and a scrollable panel on phones.
 
 ## Interface and responsive layout
 
