@@ -76,6 +76,7 @@ test('compact player persists across pages and controls the same audio element',
 
 test('browsing another recitation preserves playback; switching restores each position',async({page})=>{
  await open(page);await page.getByRole('button',{name:'Play from line 30',exact:true}).click();
+ await page.getByRole('button',{name:'Repeat: off',exact:true}).click();
  await navigate(page,'Recitations');await page.locator('.recitation-card').filter({hasText:'Ziyarat Ashura'}).click();
  await expect(page.locator('.recitation-line-item')).toHaveCount(136);
  await expect(media(page)).toHaveJSProperty('paused',false);await expect(media(page)).toHaveAttribute('src',/dua-ahd/);
