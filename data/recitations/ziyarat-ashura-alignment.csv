@@ -1,0 +1,137 @@
+line,start,asr_start,forced_start,confidence,method
+1,5.284,4.22,3.72,0.834,word anchor + recorded speech onset
+2,10.404,9.72,10.44,0.711,word anchor + recorded speech onset
+3,15.812,15.08,14.36,0.751,word anchor + recorded speech onset
+4,20.26,19.02,19.28,0.74,word anchor + recorded speech onset
+5,26.148,25.26,24.76,0.559,word anchor + recorded speech onset
+6,31.876,31.14,31.1,0.699,word anchor + recorded speech onset
+7,36.132,35.42,35.44,0.946,word anchor + recorded speech onset
+8,40.228,39.42,39.44,0.66,word anchor + recorded speech onset
+9,44.132,43.52,43.02,0.669,word anchor + recorded speech onset
+10,53.636,53.0,53.0,0.736,word anchor + recorded speech onset
+11,61.476,60.58,60.88,0.729,word anchor + recorded speech onset
+12,66.08,66.08,65.58,0.349,recognized-word anchor
+13,71.812,71.18,71.02,0.518,word anchor + recorded speech onset
+14,74.884,74.0,74.82,0.825,word anchor + recorded speech onset
+15,77.1,77.08,77.1,0.77,known-text attention alignment
+16,80.72,80.72,80.72,0.689,known-text attention alignment
+17,86.276,86.16,85.34,0.795,word anchor + recorded speech onset
+18,89.08,88.82,89.08,0.637,known-text attention alignment
+19,95.236,94.54,94.04,0.459,word anchor + recorded speech onset
+20,104.068,103.2,103.64,0.76,word anchor + recorded speech onset
+21,109.7,109.64,109.06,0.771,word anchor + recorded speech onset
+22,116.16,116.16,115.66,0.372,recognized-word anchor
+23,120.64,121.4,120.64,0.765,known-text attention alignment
+24,124.94,125.06,124.94,0.732,known-text attention alignment
+25,128.708,127.36,127.82,0.551,word anchor + recorded speech onset
+26,132.5,132.44,132.5,0.643,known-text attention alignment
+27,139.684,138.36,138.78,0.659,word anchor + recorded speech onset
+28,142.628,141.76,141.26,0.564,word anchor + recorded speech onset
+29,146.564,145.66,145.88,0.733,word anchor + recorded speech onset
+30,152.836,152.6,152.34,0.304,word anchor + recorded speech onset
+31,157.44,157.9,157.44,0.719,known-text attention alignment
+32,162.16,162.16,161.68,0.814,recognized-word anchor
+33,165.764,165.66,165.42,0.535,word anchor + recorded speech onset
+34,169.156,169.1,168.6,0.376,word anchor + recorded speech onset
+35,171.96,171.96,171.44,0.528,recognized-word anchor
+36,177.956,178.18,177.6,0.619,word anchor + recorded speech onset
+37,183.332,183.5,182.48,0.57,word anchor + recorded speech onset
+38,187.108,186.3,186.96,0.722,word anchor + recorded speech onset
+39,190.628,190.02,189.52,0.556,word anchor + recorded speech onset
+40,196.94,196.88,196.94,0.548,known-text attention alignment
+41,200.28,200.46,200.28,0.821,known-text attention alignment
+42,207.044,206.7,206.04,0.51,word anchor + recorded speech onset
+43,211.076,209.8,210.92,0.726,word anchor + recorded speech onset
+44,214.72,214.72,214.22,0.343,recognized-word anchor
+45,221.508,220.94,220.78,0.488,word anchor + recorded speech onset
+46,224.676,224.0,224.64,0.535,word anchor + recorded speech onset
+47,229.54,229.56,229.54,0.61,known-text attention alignment
+48,234.3,234.3,234.3,0.498,known-text attention alignment
+49,239.38,239.38,238.88,0.302,recognized-word anchor
+50,242.58,243.2,242.58,0.504,known-text attention alignment
+51,245.74,245.74,245.22,0.511,recognized-word anchor
+52,251.94,252.4,251.94,0.469,known-text attention alignment
+53,257.44,257.44,256.94,0.772,recognized-word anchor
+54,260.5,261.22,260.5,0.487,known-text attention alignment
+55,264.28,264.28,263.78,0.804,recognized-word anchor
+56,271.38,271.96,271.38,0.489,known-text attention alignment
+57,276.54,276.6,276.54,0.616,known-text attention alignment
+58,280.76,280.78,280.76,0.694,known-text attention alignment
+59,285.94,286.52,285.94,0.682,known-text attention alignment
+60,289.74,289.74,289.24,0.577,recognized-word anchor
+61,293.3,293.28,293.3,0.665,known-text attention alignment
+62,299.524,299.32,299.32,0.534,word anchor + recorded speech onset
+63,303.684,302.88,303.06,0.898,word anchor + recorded speech onset
+64,306.74,306.68,306.74,0.418,known-text attention alignment
+65,310.948,310.34,310.3,0.547,word anchor + recorded speech onset
+66,314.852,314.22,313.72,0.512,word anchor + recorded speech onset
+67,320.324,319.72,319.74,0.635,word anchor + recorded speech onset
+68,322.84,322.82,322.84,0.672,known-text attention alignment
+69,327.22,327.16,327.22,0.626,known-text attention alignment
+70,332.28,332.08,332.28,0.59,known-text attention alignment
+71,336.64,336.74,336.64,0.647,known-text attention alignment
+72,339.94,339.1,338.6,0.423,word anchor + recorded speech onset
+73,346.9,346.6,346.9,0.58,known-text attention alignment
+74,350.48,350.64,350.48,0.637,known-text attention alignment
+75,353.28,354.4,353.28,0.556,known-text attention alignment
+76,356.868,356.04,356.06,0.799,word anchor + recorded speech onset
+77,359.52,359.56,359.52,0.73,known-text attention alignment
+78,363.78,363.78,363.28,0.605,recognized-word anchor
+79,367.16,367.18,367.16,0.695,known-text attention alignment
+80,372.676,371.56,371.9,0.722,word anchor + recorded speech onset
+81,375.52,375.52,375.52,0.564,known-text attention alignment
+82,379.68,380.14,379.68,0.639,known-text attention alignment
+83,384.964,384.56,384.26,0.642,word anchor + recorded speech onset
+84,390.116,390.42,389.92,0.775,word anchor + recorded speech onset
+85,397.796,397.04,397.32,0.637,word anchor + recorded speech onset
+86,405.4,405.4,405.4,0.716,known-text attention alignment
+87,411.204,411.06,411.04,0.628,word anchor + recorded speech onset
+88,414.48,414.48,413.98,0.485,recognized-word anchor
+89,418.56,418.9,418.56,0.386,known-text attention alignment
+90,422.54,422.04,422.54,0.663,known-text attention alignment
+91,425.26,425.26,425.26,0.772,known-text attention alignment
+92,429.08,429.08,429.08,0.472,known-text attention alignment
+93,433.316,432.44,433.2,0.84,word anchor + recorded speech onset
+94,436.04,436.04,435.54,0.475,recognized-word anchor
+95,443.684,442.56,443.52,0.446,word anchor + recorded speech onset
+96,451.748,450.74,451.3,0.395,word anchor + recorded speech onset
+97,456.26,455.82,455.8,0.529,word anchor + recorded speech onset
+98,462.32,462.32,461.82,0.347,recognized-word anchor
+99,469.284,468.22,468.7,0.717,word anchor + recorded speech onset
+100,473.46,473.46,473.46,0.549,known-text attention alignment
+101,476.16,475.82,476.16,0.621,known-text attention alignment
+102,481.48,481.5,481.48,0.797,known-text attention alignment
+103,483.96,484.24,483.96,0.611,known-text attention alignment
+104,487.08,487.08,486.58,0.69,recognized-word anchor
+105,492.28,492.26,492.28,0.419,known-text attention alignment
+106,498.22,498.34,498.22,0.441,known-text attention alignment
+107,504.868,505.26,501.96,0.558,word anchor + recorded speech onset
+108,509.52,509.52,509.02,0.604,recognized-word anchor
+109,514.756,514.58,514.74,0.51,word anchor + recorded speech onset
+110,519.556,519.86,518.96,0.696,word anchor + recorded speech onset
+111,525.956,526.32,525.52,0.495,word anchor + recorded speech onset
+112,532.228,531.78,531.28,0.679,word anchor + recorded speech onset
+113,541.508,541.18,538.22,0.579,word anchor + recorded speech onset
+114,549.316,548.78,547.64,0.643,word anchor + recorded speech onset
+115,556.58,555.6,555.1,0.605,word anchor + recorded speech onset
+116,560.04,560.28,560.04,0.468,known-text attention alignment
+117,566.788,566.64,566.38,0.609,word anchor + recorded speech onset
+118,579.556,579.46,578.96,0.536,word anchor + recorded speech onset
+119,585.924,585.78,584.56,0.504,word anchor + recorded speech onset
+120,591.876,591.68,591.66,0.831,word anchor + recorded speech onset
+121,597.732,597.24,597.26,0.824,word anchor + recorded speech onset
+122,604.676,604.04,603.54,0.541,word anchor + recorded speech onset
+123,610.28,610.2,610.28,0.599,known-text attention alignment
+124,613.604,613.42,613.36,0.552,word anchor + recorded speech onset
+125,618.62,618.62,618.62,0.866,known-text attention alignment
+126,623.108,623.0,622.68,0.58,word anchor + recorded speech onset
+127,629.06,628.78,628.28,0.448,word anchor + recorded speech onset
+128,632.04,632.24,632.04,0.275,known-text attention alignment
+129,639.04,638.68,639.04,0.729,known-text attention alignment
+130,643.62,643.38,642.5,0.698,word anchor + recorded speech onset
+131,646.44,646.66,646.44,0.648,known-text attention alignment
+132,652.548,652.3,651.8,0.786,word anchor + recorded speech onset
+133,659.3,658.26,658.22,0.672,word anchor + recorded speech onset
+134,667.396,667.1,666.74,0.611,word anchor + recorded speech onset
+135,670.56,670.56,670.56,0.849,known-text attention alignment
+136,677.764,677.18,676.68,0.484,word anchor + recorded speech onset

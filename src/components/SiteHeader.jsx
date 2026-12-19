@@ -6,7 +6,7 @@ export function Appearance({theme,onTheme}){
 }
 export default function SiteHeader({page,reader,navigate,theme,onTheme,menu,setMenu,onSearch}){
  const toggleRef=useRef(null),panelRef=useRef(null);
- const links=['Home','Sermons','Letters','Sayings','Topics','About'];
+ const links=['Home','Sermons','Letters','Sayings','Recitations','Topics','About'];
  useEffect(()=>{
   if(!menu)return;
   const old=document.body.style.overflow;document.body.style.overflow='hidden';
