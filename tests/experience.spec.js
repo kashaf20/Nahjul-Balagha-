@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
 
 test('all appearance modes persist and branding follows the selected theme',async({page})=>{
  await page.goto('/');await expect(page.locator('.home-intro')).toBeVisible();

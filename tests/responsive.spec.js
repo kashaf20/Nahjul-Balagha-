@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
 const views=[
  ['home','/','.home-intro'],['sermons','/#/sermons','.library-results'],['reader','/#/letters/53','.manuscript-paper'],
  ['highlights','/#/profile/highlights','.profile-collection'],['source','/#/source/324','.source-page'],

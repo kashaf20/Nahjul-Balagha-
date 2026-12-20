@@ -17,6 +17,7 @@ export function restoreStudyValue(key,value){
 }
 export const notifyStudyRestored=keys=>window.dispatchEvent(new CustomEvent('study:restored',{detail:{keys}}));
 export const flushStudy=()=>window.dispatchEvent(new Event('study:flush'));
+export const requestStudySignIn=(reason='account')=>window.dispatchEvent(new CustomEvent('study:sign-in',{detail:{reason}}));
 export function guestStudy(){
  const values={};for(const key of studyKeys){try{const raw=localStorage.getItem(key);if(raw!==null)values[key]=key==='lastRead'&&!raw.startsWith('"')?raw:JSON.parse(raw)}catch{}}
  return values;

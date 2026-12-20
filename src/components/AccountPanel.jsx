@@ -10,13 +10,14 @@ const messages={
  'auth/operation-not-allowed':'This sign-in method is still being configured. Please try again later.', 'auth/unauthorized-domain':'Sign-in on this website is still being configured. Please try again later.',
 };
 export const syncLabel=sync=>({loading:'Opening your cloud library…',syncing:'Syncing your changes…',pending:'Saved here · sync queued',synced:'Your library is up to date',offline:'Offline · changes saved here',error:'Saved here · sync needs attention',guest:'Saved on this device'}[sync.status]||'Saved on this device');
-export default function AccountPanel(){
+export default function AccountPanel({embedded=false,onBeforeSignIn,onSignInError}){
  const account=useAccount(),{user,sync}=account;
- const [expanded,setExpanded]=useState(false),[mode,setMode]=useState('signin'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
- const action=async callback=>{setBusy(true);setError('');setNotice('');try{await callback()}catch(error){setError(messages[error.code]||'We could not complete that request. Please try again.')}finally{setBusy(false)}};
+ const [expanded,setExpanded]=useState(embedded),[mode,setMode]=useState('signin'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[name,setName]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const action=async callback=>{setBusy(true);setError('');setNotice('');try{await callback()}catch(error){onSignInError?.();setError(messages[error.code]||'We could not complete that request. Please try again.')}finally{setBusy(false)}};
  const submit=e=>{e.preventDefault();action(async()=>{
   const sdk=await accountSdk();
   if(mode==='reset'){await sdk.resetPassword(email.trim());setNotice('If an account uses this email, a password reset link is on its way.');return}
+  onBeforeSignIn?.();
   if(mode==='signup'){
    await sdk.signUp(name,email.trim(),password);
    saveStored('nahjul-profile-name',name.trim().slice(0,50)||'Reader');notifyStudyRestored(['nahjul-profile-name']);
@@ -33,7 +34,7 @@ export default function AccountPanel(){
  </section>;
  if(!expanded)return <section className="account-panel account-invite" aria-label="Sign in to your library"><span className="account-icon"><Cloud size={25}/></span><div><h2>Your library, on every device.</h2><p>Keep your highlights, saved passages and dua progress together.</p></div><button className="primary" onClick={()=>setExpanded(true)}>Sign in / create account<ArrowRight size={16}/></button></section>;
  return <section className="account-panel account-signin" aria-label="Sign in to your library">
-  <button className="account-close" aria-label="Close sign-in" onClick={()=>setExpanded(false)}><X size={18}/></button>
+  {!embedded&&<button className="account-close" aria-label="Close sign-in" onClick={()=>setExpanded(false)}><X size={18}/></button>}
   <div className="account-intro"><span className="account-icon"><Cloud size={24}/></span><span className="eyebrow">A LIBRARY THAT TRAVELS WITH YOU</span><h2>Pick up where you left off.</h2><p>Sign in to keep your exact highlights, saved passages and dua progress across your devices.</p><ul><li><Check size={15}/>Your words, kept together</li><li><Check size={15}/>Resume reading and listening</li><li><Check size={15}/>Keep saving while offline</li></ul><span className="account-guest-note">You can continue reading without an account.</span></div>
   <div className="account-form-wrap">
    {mode!=='reset'?<div className="account-tabs" role="group" aria-label="Account access"><button aria-pressed={mode==='signin'} onClick={()=>{setMode('signin');setError('');setNotice('')}}>Sign in</button><button aria-pressed={mode==='signup'} onClick={()=>{setMode('signup');setError('');setNotice('')}}>Create account</button></div>:<h3>Reset your password</h3>}
@@ -42,9 +43,9 @@ export default function AccountPanel(){
     <label>Email address<span><Mail size={17}/><input name="email" type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)}/></span></label>
     {mode!=='reset'&&<label>Password<span><LockKeyhole size={17}/><input name="password" type="password" autoComplete={mode==='signup'?'new-password':'current-password'} minLength={mode==='signup'?8:undefined} maxLength={128} required value={password} onChange={e=>setPassword(e.target.value)}/></span></label>}
     {mode==='signin'&&<button type="button" className="account-forgot" onClick={()=>{setMode('reset');setError('');setNotice('')}}>Forgot password?</button>}
-    <button className="primary" disabled={busy||!account.ready}>{busy?'Please wait…':mode==='signup'?'Create my account':mode==='reset'?'Send reset link':'Sign in'}<LogIn size={16}/></button>
+    <button className="primary" disabled={busy||!account.ready}>{busy?'Please wait…':mode==='signup'?'Create my account':mode==='reset'?'Send reset link':embedded?'Sign in & save my study':'Sign in'}<LogIn size={16}/></button>
    </form>
-   {mode!=='reset'?<><div className="account-divider"><span>or</span></div><button className="account-google secondary" disabled={busy||!account.ready} onClick={()=>action(async()=>{const sdk=await accountSdk();await sdk.googleSignIn()})}><span aria-hidden="true">G</span>Continue with Google</button></>:<button className="account-forgot" onClick={()=>{setMode('signin');setNotice('');setError('')}}>Back to sign in</button>}
+   {mode!=='reset'?<><div className="account-divider"><span>or</span></div><button className="account-google secondary" disabled={busy||!account.ready} onClick={()=>action(async()=>{const sdk=await accountSdk();onBeforeSignIn?.();await sdk.googleSignIn()})}><span aria-hidden="true">G</span>Continue with Google</button></>:<button className="account-forgot" onClick={()=>{setMode('signin');setNotice('');setError('')}}>Back to sign in</button>}
    {(error||account.authError)&&<p className="account-feedback" role="alert">{error||account.authError}</p>}{notice&&<p className="account-feedback success" role="status">{notice}</p>}
    {!account.ready&&<p className="account-feedback" role="status">Preparing secure sign-in…</p>}
   </div>

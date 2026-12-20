@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
 import fs from 'node:fs';
 const track=JSON.parse(fs.readFileSync('public/data/recitations/ziyarat-ashura.json','utf8'));
 async function open(page){

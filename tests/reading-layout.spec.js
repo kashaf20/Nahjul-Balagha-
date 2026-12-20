@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
 
 test('Ashura lyrics have a separate usable scroll column and preserve position on close',async({page})=>{
  await page.setViewportSize({width:1440,height:760});await page.goto('/#/recitations/ziyarat-ashura');

@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
 const key='nahjul-annotations-v1';
 async function selectText(page,start=0,end=35){
  await page.locator('.annotatable-text p').first().evaluate((p,{start,end})=>{

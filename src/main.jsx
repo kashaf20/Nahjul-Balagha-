@@ -16,12 +16,14 @@ import RecitationPlayer from './components/RecitationPlayer.jsx';
 import {getRecitation,recitationForDestination} from './recitation.js';
 import {RecitationAudioProvider} from './components/RecitationAudio.jsx';
 import AccountProvider,{useAccount} from './components/AccountProvider.jsx';
+import StudyLoginPrompt from './components/StudyLoginPrompt.jsx';
 import {readStored,saveStored,annotationKey,contentId} from './study.js';
 import {getTheme,matches} from './experience.js';
 import './professional.css';
 import './reference.css';
 import './recitations.css';
 import './account.css';
+import './login-prompt.css';
 
 const routes={sermons:'Sermons',letters:'Letters',sayings:'Sayings',topics:'Topics',about:'About',search:'Search',bookmarks:'Bookmarks',profile:'Profile',source:'Source book',recitations:'Recitations'};
 const routePage=()=>routes[window.location.hash.split('/')[1]]||'Home';
@@ -82,6 +84,7 @@ function App({entries}){
    :page==='About'?<AboutPage navigate={navigate}/>
    :<LibraryPage page={page} results={results} query={query} setQuery={setQuery} topic={topic} setTopic={setTopic} listPage={listPage} setListPage={setListPage} navigate={navigate} open={open} saved={saved} bookmark={bookmark}/>}
   {storageError&&<div className="storage-error" role="alert">{storageError}</div>}
+  <StudyLoginPrompt reading={Boolean(reader||page==='Source book'||recitationDetail)}/>
   <footer className="container site-footer"><div className="footer-top"><div className="footer-brand"><Brand navigate={navigate} dark priority={false}/><p>The sermons, letters and sayings of Imam Ali (AS). A timeless collection, open for everyone to explore.</p></div><div className="footer-link-group"><h2>Explore</h2>{['Sermons','Letters','Sayings','Topics'].map(name=><button key={name} onClick={()=>navigate(name)}>{name}</button>)}<button onClick={()=>navigate('Recitations')}>Recitations</button><button onClick={()=>navigate('Source book')}>Book PDF<ArrowUpRight size={12}/></button></div><div className="footer-link-group"><h2>Your library</h2><button onClick={()=>navigate('About')}>About & sources</button><button onClick={()=>navigate('Bookmarks')}>My bookmarks{saved.length>0?` (${saved.length})`:''}</button><button onClick={()=>navigate('Profile')}>My profile & saved study</button><button onClick={()=>setSearchOpen(true)}>Search library</button><button onClick={()=>setHelp(true)}>Keyboard shortcuts<kbd>?</kbd></button></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Nahjul Balagha Digital Library</span><span>Read freely. Reflect deeply. Return often.</span></div><p className="footer-source-note">English text from the supplied edition. Read the original PDF alongside the extracted text for source verification.</p></footer>
   <RecitationPlayer theme={theme} onTheme={onTheme} viewedTrackId={page==="Recitations"&&!reader?recitationDetail:null} onOpen={navigate}/>
   {showTop&&<button className="back-to-top" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}><ArrowUp size={20}/></button>}

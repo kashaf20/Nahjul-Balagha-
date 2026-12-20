@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {activeCueAt,repeatCueAt} from '../src/recitation.js';

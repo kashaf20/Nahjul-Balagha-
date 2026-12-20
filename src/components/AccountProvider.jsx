@@ -7,7 +7,7 @@ let sdkPromise;
 export const accountSdk=()=>sdkPromise||(sdkPromise=import('../firebase-client.js'));
 export default function AccountProvider({children}){
  const [user,setUser]=useState(null),[scope,setScope]=useState('guest'),[ready,setReady]=useState(false),[authError,setAuthError]=useState(''),[sync,setSync]=useState({status:'guest'}),[revision,setRevision]=useState(0),[guestAvailable,setGuestAvailable]=useState(false);
- const engine=useRef(null),uid=useRef(null),mounted=useRef(true);
+ const engine=useRef(null),uid=useRef(null),mounted=useRef(true),pendingGuestImport=useRef(false);
  useEffect(()=>{
   let unsubscribe,cancelled=false;mounted.current=true;
   accountSdk().then(sdk=>sdk.observeAccount(next=>{
@@ -18,6 +18,7 @@ export default function AccountProvider({children}){
     if(next){
      const guest=guestStudy();setGuestAvailable(!readStored(`nahjul-guest-imported:${next.uid}`,false)&&Boolean(guest.bookmarks?.length||guest['nahjul-annotations-v1']?.length||guest.lastRead||guest['nahjul-last-recitation']));
      engine.current=new AccountSync(next.uid,force=>next.getIdToken(force),value=>{if(mounted.current&&uid.current===next.uid)setSync(value)});
+     if(pendingGuestImport.current){pendingGuestImport.current=false;engine.current.importGuest(guest);saveStored(`nahjul-guest-imported:${next.uid}`,true);setGuestAvailable(false)}
     }else{setSync({status:'guest'});setGuestAvailable(false)}
    }
    setUser(next);setReady(true);
@@ -27,6 +28,6 @@ export default function AccountProvider({children}){
  },[]);
  const signOut=async()=>{window.dispatchEvent(new Event('study:before-account-change'));await engine.current?.flush();const sdk=await accountSdk();await sdk.leaveAccount()};
  const importGuest=async()=>{await engine.current?.importGuest(guestStudy());saveStored(`nahjul-guest-imported:${uid.current}`,true);setGuestAvailable(false)};
- const value={user,scope,ready,authError,sync,revision,guestAvailable,signOut,importGuest,retry:()=>engine.current?.retry(),displayName:readStored('nahjul-profile-name',user?.displayName||'Reader')};
+ const value={user,scope,ready,authError,sync,revision,guestAvailable,signOut,importGuest,prepareStudyImport:()=>{pendingGuestImport.current=true},cancelStudyImport:()=>{pendingGuestImport.current=false},retry:()=>engine.current?.retry(),displayName:readStored('nahjul-profile-name',user?.displayName||'Reader')};
  return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
 }

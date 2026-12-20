@@ -4,7 +4,7 @@ import Breadcrumbs from './Breadcrumbs.jsx';
 import OrnamentalFrame from './OrnamentalFrame.jsx';
 import source from '../data/source.json';
 import ReaderDock,{readingPreferences} from './ReaderDock.jsx';
-import {contentId,colors,makeId,readStored,saveStored} from '../study.js';
+import {contentId,colors,makeId,readStored,saveStored,getStudyOwner,requestStudySignIn} from '../study.js';
 const langNames={en:'English',ar:'العربية',ur:'اردو'};
 function AnnotatedText({text,annotations,onErase,eraser,focusedId}) {
  const marks=annotations.filter(a=>a.type!=='drawing');
@@ -48,7 +48,7 @@ export default function Reader({entry,entries,annotations,updateAnnotations,save
  },[noteDraft]);
  const notify=message=>{setNotice(message)};
  const remove=ids=>{updateAnnotations(prev=>prev.filter(a=>!ids.includes(a.id)));notify('Mark erased from this page and your saved collection.');};
- const save=items=>{updateAnnotations(prev=>[...prev,...items]);notify(items[0]?.type==='note'?'Note saved to Profile → Saved.':'Saved to Profile → Saved.');};
+ const save=items=>{updateAnnotations(prev=>[...prev,...items]);notify(items[0]?.type==='note'?'Note saved to Profile → Saved.':'Saved to Profile → Saved.');if(!getStudyOwner()&&items.some(item=>item.type==='highlight'))requestStudySignIn('highlight');};
  const selection=()=>{
   if(!['marker','note'].includes(tool))return;
   const sel=window.getSelection();if(!sel?.rangeCount||sel.isCollapsed)return;
