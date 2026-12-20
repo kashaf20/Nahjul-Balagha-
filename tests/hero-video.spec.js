@@ -14,8 +14,8 @@ for(const width of [390,1440])test(`hero video autoplays silently and loops with
  await video.evaluate(v=>{v.currentTime=v.duration-.15});
  await expect.poll(()=>video.evaluate(v=>v.currentTime<2&&!v.paused)).toBe(true);
  await expect.poll(()=>video.evaluate(v=>v.currentTime>.2&&v.currentTime<3)).toBe(true);
- const background=await page.locator('.home-intro-background').boundingBox(),copy=await page.locator('.home-intro-copy').boundingBox();
- if(width<=700)expect(copy.y+copy.height).toBeLessThanOrEqual(background.y+1);
+ const background=await page.locator('.home-intro-background').boundingBox(),hero=await page.locator('.home-intro').boundingBox();
+ expect(background.y+background.height).toBeLessThanOrEqual(hero.y+hero.height+1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
 
