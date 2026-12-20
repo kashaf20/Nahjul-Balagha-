@@ -1,0 +1,4 @@
+/video/library-hero-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable
+/video/library-hero-mobile-v1.mp4
+  Cache-Control: public, max-age=31536000, immutable

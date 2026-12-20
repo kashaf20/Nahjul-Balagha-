@@ -1,14 +1,15 @@
 // Workers' static asset handler returns whole files for Range requests.
-// Audio needs real byte ranges to seek to a lyric and play on mobile Safari.
+// Media needs real byte ranges for lyric seeking and mobile video playback.
 export default {
  async fetch(request,env){
   const path=new URL(request.url).pathname;
-  if(!path.startsWith('/audio/')||!path.endsWith('.mp3')||!['GET','HEAD'].includes(request.method))return env.ASSETS.fetch(request);
+  const media=(path.startsWith('/audio/')&&path.endsWith('.mp3'))||(path.startsWith('/video/')&&path.endsWith('.mp4'));
+  if(!media||!['GET','HEAD'].includes(request.method))return env.ASSETS.fetch(request);
   const assetHeaders=new Headers(request.headers);
   assetHeaders.delete('Range');assetHeaders.delete('If-Range');
   assetHeaders.set('Accept-Encoding','identity');
   const asset=await env.ASSETS.fetch(new Request(request,{headers:assetHeaders}));
-  if(asset.status!==200||!asset.headers.get('Content-Type')?.startsWith('audio/'))return asset;
+  if(asset.status!==200||!/^(audio|video)\//.test(asset.headers.get('Content-Type')||''))return asset;
   const headers=new Headers(asset.headers);headers.set('Accept-Ranges','bytes');
   const full=()=>new Response(request.method==='HEAD'?null:asset.body,{status:200,headers});
   const range=request.headers.get('Range');

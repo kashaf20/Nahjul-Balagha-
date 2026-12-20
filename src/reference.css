@@ -166,3 +166,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  .home-intro-with-image:before,.dark .home-intro-with-image:before{inset:auto 0 0;height:var(--hero-art-height);background:linear-gradient(180deg,#131510 0%,#13151042 20%,transparent 45%)}
 }
 @media(max-width:380px){.site-header .header-actions>.profile-link{display:none}}
+/* The photo paints immediately; the silent video fades in after decoding. */
+.home-intro-background{pointer-events:none}
+.home-intro-background>img,.home-intro-background>.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:inherit}
+.home-intro-background>.hero-video{opacity:0;transition:opacity .25s ease}
+.home-intro-background>.hero-video.is-ready{opacity:1}
+.hero-motion-toggle{position:absolute;right:18px;bottom:18px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#141711a6;color:#fff;backdrop-filter:blur(8px)}
+.hero-motion-toggle:hover{background:#141711d9}
+.hero-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.home-intro-background>.hero-video{transition:none}}
