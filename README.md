@@ -25,7 +25,9 @@ For local development, copy `.env.example` to the ignored `.env.local`, set `MON
 
 Production uses the encrypted Worker secret `MONGODB_URI` and the non-secret `MONGODB_DATABASE` setting. Set secrets through the hosting dashboard or `npx wrangler secret put MONGODB_URI`; never commit them. Firebase Email/Password and Google providers must be enabled, with the deployed site's exact hostname in Authentication → Settings → Authorized domains. The current production hostname is configured. No Firebase service-account private key is required for ID-token verification.
 
-API tests cover unauthenticated access, account isolation, invalid/oversized data, stale writes and safe errors. Sync-engine tests cover offline recovery, concurrent additions/deletions, edits during uploads and stale responses after sign-out. Real verification accounts also exercised cross-browser highlights, bookmarks, PDF progress and Dua Noor resume against Firebase and Atlas.
+Atlas's IP access list must also permit connections from the production backend. Allowing only the developer's current IP makes local tests pass while the deployed API times out. Expiring a temporary network rule removes that connection permission only; it does not delete accounts or saved study. Cloud sync stops until the backend has permitted network access again; device caches keep pending changes. Use a backend with fixed outbound IPs when a narrow production allowlist is required.
+
+API tests cover unauthenticated access, account isolation, invalid/oversized data, stale writes and safe errors. Sync-engine tests cover offline recovery, concurrent additions/deletions, edits during uploads and stale responses after sign-out. Real verification accounts also exercised cross-browser highlights, bookmarks, PDF progress and Dua Noor resume against Firebase and Atlas on the deployed production site, including account isolation and source controls at 320, 390 and 1440px.
 
 ## Imported edition
 
@@ -56,7 +58,7 @@ The importer is intentionally specific to this edition and asserts expected coun
 
 The interface provides pagination, exact numbered-reference search, full-text collection search, source-book search, bookmarks, text-size controls, deep links and dark mode. Bookmarks and theme preferences use localStorage. Data is loaded as separate static JSON assets. Deploy the `dist/` folder to a static host with compression enabled.
 
-Authenticated accounts, an editorial admin system and database storage remain outside this frontend implementation.
+Firebase accounts and MongoDB Atlas study storage are included. An editorial admin system is outside this implementation.
 
 ## Recitation audio
 
