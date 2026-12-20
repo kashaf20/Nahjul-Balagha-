@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.setItem('nahjul-reader-tour-v1','complete'))});
 
 const dialog=page=>page.getByRole('dialog',{name:'Save your reading progress',exact:true});
 async function highlight(page){
