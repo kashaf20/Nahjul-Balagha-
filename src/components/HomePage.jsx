@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {BookOpen,ArrowRight,ArrowUpRight,Bookmark,Search,Highlighter,Feather,Mail,GraduationCap,ChevronRight,Download,Headphones} from 'lucide-react';
 import source from '../data/source.json';
-import {contentId} from '../study.js';
+import {contentId,readStored} from '../study.js';
 import PassageCard from './PassageCard.jsx';
 import {HomeRecitations} from './Recitations.jsx';
 import HeroBackground from './HeroBackground.jsx';
@@ -9,7 +9,7 @@ const collections=[['Sermons','الخطب',BookOpen,'Reflections on faith, creat
 export default function HomePage({entries,saved,annotations,navigate,open,bookmark,onSearch,onTopic}){
  const [query,setQuery]=useState('');
  const featured=entries.find(e=>e.type==='Sayings'&&e.number===81);
- const last=entries.find(e=>contentId(e)===localStorage.lastRead);
+ const last=entries.find(e=>contentId(e)===readStored('lastRead',null));
  const reading=last||entries.find(e=>e.type==='Letters'&&e.number===53);
  const selections=[['Letters',53],['Sermons',1],['Sayings',81],['Letters',31],['Sermons',193],['Sayings',147]].map(([type,n])=>entries.find(e=>e.type===type&&e.number===n)).filter(Boolean);
  return <main className="home-page container" id="main-content">

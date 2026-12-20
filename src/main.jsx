@@ -15,11 +15,13 @@ import Recitations from './components/Recitations.jsx';
 import RecitationPlayer from './components/RecitationPlayer.jsx';
 import {getRecitation,recitationForDestination} from './recitation.js';
 import {RecitationAudioProvider} from './components/RecitationAudio.jsx';
+import AccountProvider,{useAccount} from './components/AccountProvider.jsx';
 import {readStored,saveStored,annotationKey,contentId} from './study.js';
 import {getTheme,matches} from './experience.js';
 import './professional.css';
 import './reference.css';
 import './recitations.css';
+import './account.css';
 
 const routes={sermons:'Sermons',letters:'Letters',sayings:'Sayings',topics:'Topics',about:'About',search:'Search',bookmarks:'Bookmarks',profile:'Profile',source:'Source book',recitations:'Recitations'};
 const routePage=()=>routes[window.location.hash.split('/')[1]]||'Home';
@@ -36,6 +38,7 @@ function App({entries}){
  const [menu,setMenu]=useState(false),[searchOpen,setSearchOpen]=useState(false),[help,setHelp]=useState(false),[showTop,setShowTop]=useState(false);
  const [annotations,setAnnotations]=useState(()=>{const value=readStored(annotationKey,[]);return Array.isArray(value)?value:[]});
  const [translations,setTranslations]=useState({}),[initialAnnotation,setInitialAnnotation]=useState(null),[storageError,setStorageError]=useState('');
+ useEffect(()=>{const restore=event=>{if(event.detail.keys.includes('bookmarks'))setSaved(readStored('bookmarks',[]));if(event.detail.keys.includes(annotationKey))setAnnotations(readStored(annotationKey,[]))};window.addEventListener('study:restored',restore);return()=>window.removeEventListener('study:restored',restore)},[]);
  useEffect(()=>{fetch(import.meta.env.BASE_URL+'data/translations.json').then(r=>r.ok?r.json():{}).then(setTranslations).catch(()=>{})},[]);
  useEffect(()=>{
   const sync=()=>{setRecitationDetail(routeRecitationDetail());setPage(routePage());setReader(routeReader(entries));setInitialAnnotation(null);if(routePage()==='Source book')setSourcePage(Number(window.location.hash.split('/')[2])||1);setQuery('');setTopic('All');setListPage(1);setMenu(false);window.scrollTo(0,0)};
@@ -56,13 +59,15 @@ function App({entries}){
  const updateAnnotations=updater=>setAnnotations(previous=>{const next=typeof updater==='function'?updater(previous):updater;if(!saveStored(annotationKey,next))setStorageError('Device storage is full or unavailable. Export your saved study before leaving this page.');return next});
  const navigate=destination=>{
   const recitation=recitationForDestination(destination);
-  window.history.replaceState({},'','#/'+(recitation?'recitations/'+(recitation.slug||recitation.id):destination==='Source book'?'source':destination.toLowerCase()));
+  const pdfPage=readStored('nahjul-source-progress',{}).page||1;if(destination==='Source book')setSourcePage(pdfPage);
+  window.history.replaceState({},'','#/'+(recitation?'recitations/'+(recitation.slug||recitation.id):destination==='Source book'?'source/'+pdfPage:destination.toLowerCase()));
   setRecitationDetail(recitation?.id||null);setPage(recitation?'Recitations':destination);setReader(null);setInitialAnnotation(null);setQuery('');setTopic('All');setListPage(1);setMenu(false);setSearchOpen(false);window.scrollTo(0,0);
  };
  const open=(entry,annotation=null)=>{
   setInitialAnnotation(annotation);setReader(entry);setSearchOpen(false);setMenu(false);
-  try{localStorage.lastRead=contentId(entry)}catch{}
-  window.history.replaceState({},'',`#/${entry.type.toLowerCase()}/${entry.number}${annotation?'/'+(annotation.section+1):''}`);window.scrollTo(0,0);
+  saveStored('lastRead',contentId(entry));
+  const section=annotation?annotation.section:readStored('nahjul-reader-progress-v1',{})[contentId(entry)]?.section||0;
+  window.history.replaceState({},'',`#/${entry.type.toLowerCase()}/${entry.number}${section?'/'+(section+1):''}`);window.scrollTo(0,0);
  };
  const bookmark=entry=>{const id=contentId(entry);const next=saved.includes(id)?saved.filter(key=>key!==id):[...saved,id];setSaved(next);saveStored('bookmarks',next)};
  const results=reader?[]:entries.filter(entry=>(['Search','Topics','Bookmarks','Home'].includes(page)||entry.type===page)&&(page!=='Bookmarks'||saved.includes(contentId(entry)))&&(topic==='All'||entry.topics.includes(topic))&&matches(entry,query));
@@ -84,10 +89,12 @@ function App({entries}){
   {help&&<div className="search-backdrop" onClick={()=>setHelp(false)}><section className="keyboard-help" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" onClick={e=>e.stopPropagation()}><div><h2>Keyboard shortcuts</h2><button aria-label="Close shortcuts" autoFocus onClick={()=>setHelp(false)}><X size={20}/></button></div>{[['Search the collection','/'],['Reader settings','A'],['Contents','C'],['Save this passage','S'],['Bigger / smaller text','+ / −'],['Previous / next page','← / →'],['Close a panel','Esc']].map(([label,keys])=><p key={label}>{label}<kbd>{keys}</kbd></p>)}</section></div>}
  </div>;
 }
+let cachedEntries=null;
 function LibraryRoot(){
- const [entries,setEntries]=useState(null),[error,setError]=useState(false);
- useEffect(()=>{const controller=new AbortController();fetch(import.meta.env.BASE_URL+'data/library.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Load failed');return r.json()}).then(setEntries).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>controller.abort()},[]);
+ const [entries,setEntries]=useState(cachedEntries),[error,setError]=useState(false);
+ useEffect(()=>{if(cachedEntries)return;const controller=new AbortController();fetch(import.meta.env.BASE_URL+'data/library.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Load failed');return r.json()}).then(value=>{cachedEntries=value;setEntries(value)}).catch(e=>{if(e.name!=='AbortError')setError(true)});return()=>controller.abort()},[]);
  if(!entries)return <main className={'app loading-library '+getTheme()} role="status"><BrandLogo dark={getTheme()==='dark'}/><h1 className="sr-only">Nahjul Balagha</h1><p>{error?'The library could not be loaded. Please refresh to retry.':'Opening the collection…'}</p>{error&&<a href={pdfUrl}>Read the original PDF</a>}</main>;
  return <RecitationAudioProvider><App entries={entries}/></RecitationAudioProvider>;
 }
-createRoot(document.getElementById('root')).render(<LibraryRoot/>);
+function AccountLibrary(){const {scope}=useAccount();return <LibraryRoot key={scope}/>}
+createRoot(document.getElementById('root')).render(<AccountProvider><AccountLibrary/></AccountProvider>);

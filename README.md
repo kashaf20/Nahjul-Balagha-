@@ -13,6 +13,20 @@ npm test
 
 Browser tests use installed Microsoft Edge in headless mode. Change `channel` in `playwright.config.js` if needed.
 
+## Accounts and cloud library
+
+Firebase Authentication (`nahjulbalagah`) handles email/password accounts, Google sign-in, password resets and persistent sign-in. Its public web configuration is loaded in a separate SDK chunk. Reading stays available without an account; Analytics is not initialized.
+
+Signed-in study data lives in MongoDB Atlas behind the same-origin `/api/study` Worker API. The server verifies Firebase ID tokens with Google's public keys, requiring RS256, the expected project issuer/audience and valid token timestamps. Every database query is scoped to the verified UID; client-supplied owner IDs are not used. Responses are private and not cached. The API validates supported keys, JSON structure, record size and optimistic versions. Database errors never return credentials to the browser.
+
+Bookmarks, exact highlights, notes, pencil drawings, profile name, reader preferences, per-passage page, PDF page, per-recitation listening position and recitation preferences sync to the account. The profile offers continue-reading/listening cards and a visible sync/retry status. Browser caches are separated by Firebase UID; signing out restores the separate guest library. Guest marks are imported only when the reader chooses **Import this device's study**. Offline changes remain queued locally and retry on reconnection; three-way merges preserve concurrent additions and intentional removals. Audio pauses before an account switch so it cannot write the old user's position into the next account.
+
+For local development, copy `.env.example` to the ignored `.env.local`, set `MONGODB_URI`, then run `npm run db:setup` once. Run `npm run dev:api` and `npm run dev` in separate terminals; Vite proxies `/api` to the local backend on port 8787. The database setup creates a unique `{uid, key}` index. Do not prefix database secrets with `VITE_`.
+
+Production uses the encrypted Worker secret `MONGODB_URI` and the non-secret `MONGODB_DATABASE` setting. Set secrets through the hosting dashboard or `npx wrangler secret put MONGODB_URI`; never commit them. Firebase Email/Password and Google providers must be enabled, with the deployed site's exact hostname in Authentication → Settings → Authorized domains. The current production hostname is configured. No Firebase service-account private key is required for ID-token verification.
+
+API tests cover unauthenticated access, account isolation, invalid/oversized data, stale writes and safe errors. Sync-engine tests cover offline recovery, concurrent additions/deletions, edits during uploads and stale responses after sign-out. Real verification accounts also exercised cross-browser highlights, bookmarks, PDF progress and Dua Noor resume against Firebase and Atlas.
+
 ## Imported edition
 
 Peak of Eloquence: Nahjul-Balagha, Seventh U.S. Edition (2009). Edited by Yasin T. Al-Jibouri; published by Tahrike Tarsile Qur'an, Inc. Title-page commentary credit: Martyr Ayatollah Murtada Mutahhari. The edition is in English, not a parallel Arabic/Urdu edition.
@@ -72,7 +86,7 @@ The reader displays one source page at a time with a restrained gold frame. Read
 - Eraser: tap an existing highlight or pencil stroke to remove it.
 - Undo: remove the most recent annotation on the current page.
 
-Annotations use `nahjul-annotations-v1` in localStorage. Text selections store offsets into stable paragraph IDs, with the content ID, language, page, selected quote, color and creation date. Drawings use normalized page coordinates; font size and viewport changes can change alignment with reflowed text. Export saved study to back up this browser's data.
+Guest annotations use `nahjul-annotations-v1` in localStorage. Signed-in caches use UID-specific keys and sync through the authenticated account API described above. Text selections store offsets into stable paragraph IDs, with the content ID, language, page, selected quote, color and creation date. Drawings use normalized page coordinates; font size and viewport changes can change alignment with reflowed text. Export saved study for an independent backup.
 
 The profile has separate collections at `#/profile/highlights`, `#/profile/saved`, `#/profile/notes` and `#/profile/drawings`. Highlight cards show the exact words without truncation, their reference and page, and offer search, color filters, sorting, copying and returning to the marked text. Selections across paragraphs share a `groupId` and display as one complete highlight. Existing records without that field remain readable and keep their original IDs.
 
@@ -82,4 +96,4 @@ On phones the homepage hero uses centered copy, a primary reading action and res
 
 The audio transport shows the recitation title, active line and elapsed time, with centered previous/play/next controls and a direct Follow toggle. Its static waveform is memoized so clock updates do not rebuild the SVG. The compact player still controls the same audio across internal navigation.
 
-Cloudflare deployment uses `wrangler.jsonc` and `worker.js`. Only `/audio/*` and `/video/*` run through the Worker; other assets retain normal static delivery. The Worker returns actual `206` byte ranges for MP3 and MP4 requests, including exact `Content-Range` and `Content-Length`, so lyric seeking and mobile background playback work on the production host. This addresses the [Workers static-assets Range limitation](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/#range-requests). The original recitation recording bytes are unchanged. Run `npx wrangler deploy`; its configured custom build runs `npm run build` first, including on fresh GitHub checkouts without a `dist` directory.
+Cloudflare deployment uses `wrangler.jsonc` and `worker.js`, with Node.js compatibility for the MongoDB driver. `/api/*`, `/audio/*` and `/video/*` run through the Worker; other assets retain normal static delivery. The Worker returns actual `206` byte ranges for MP3 and MP4 requests, including exact `Content-Range` and `Content-Length`, so lyric seeking and mobile background playback work on the production host. This addresses the [Workers static-assets Range limitation](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/#range-requests). The original recitation recording bytes are unchanged. Run `npm run deploy`; its configured custom build runs `npm run build` first, including on fresh GitHub checkouts without a `dist` directory.

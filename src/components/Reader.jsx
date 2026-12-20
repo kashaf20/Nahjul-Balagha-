@@ -23,6 +23,7 @@ export default function Reader({entry,entries,annotations,updateAnnotations,save
  const mine=annotations.filter(a=>a.contentId===id&&a.language===language);
  const local=mine.filter(a=>a.section===current);
  const drawings=local.filter(a=>a.type==='drawing');
+ useEffect(()=>{if(language!=='en'||!sections.length)return;saveStored('lastRead',id);saveStored('nahjul-reader-progress-v1',{...readStored('nahjul-reader-progress-v1',{}),[id]:{section:current,updatedAt:new Date().toISOString()}})},[id,current,language]);
  useEffect(()=>{if(initialAnnotation){setLanguage(initialAnnotation.language);setSection(initialAnnotation.section);setNotice('Your saved passage is highlighted below.')}},[initialAnnotation]);
  useEffect(()=>{
   if(!initialAnnotation||initialAnnotation.language!==language||initialAnnotation.section!==current)return;

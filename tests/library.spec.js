@@ -43,7 +43,7 @@ test('all source pages are available and searchable',async({page})=>{
  await page.locator('.source-results button').first().click();
  await expect(page.getByLabel('PDF page number')).toBeVisible();
  await page.getByLabel('PDF page number').selectOption('1024');
- await expect(page.getByRole('button',{name:'Next →',exact:true})).toBeDisabled();
+ await expect(page.locator('.source-controls').getByRole('button',{name:'Next',exact:true})).toBeDisabled();
 });
 test('mobile layout and paginated sayings remain usable',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/#/sayings');

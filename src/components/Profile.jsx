@@ -2,6 +2,9 @@ import React, {useEffect, useState} from 'react';
 import {UserRound, Bookmark, Highlighter, Pencil, StickyNote, ArrowUpRight, Trash2, Download, Check, BookOpen, Search, Copy, LayoutGrid, ChevronRight} from 'lucide-react';
 import {readStored, saveStored, contentId, colors} from '../study.js';
 import Breadcrumbs from './Breadcrumbs.jsx';
+import AccountPanel,{syncLabel} from './AccountPanel.jsx';
+import {useAccount} from './AccountProvider.jsx';
+import StudyProgress from './StudyProgress.jsx';
 
 const sections = [
   {id:'all', path:'all', label:'All saved', title:'My saved study', icon:LayoutGrid, description:'Your highlights, saved passages, notes and pencil marks, together.'},
@@ -38,7 +41,9 @@ function Context({entry, annotation}) {
 }
 
 export default function Profile({entries, annotations, updateAnnotations, saved, bookmark, navigate, open}) {
-  const [tab,setTab]=useState(readSection), [name,setName]=useState(()=>readStored('nahjul-profile-name','Reader')), [editing,setEditing]=useState(false), [query,setQuery]=useState(''), [color,setColor]=useState('all'), [sort,setSort]=useState('newest'), [copied,setCopied]=useState(null), [copyError,setCopyError]=useState('');
+  const account=useAccount();
+  const [tab,setTab]=useState(readSection), [name,setName]=useState(()=>readStored('nahjul-profile-name',account.user?.displayName||'Reader')), [editing,setEditing]=useState(false), [query,setQuery]=useState(''), [color,setColor]=useState('all'), [sort,setSort]=useState('newest'), [copied,setCopied]=useState(null), [copyError,setCopyError]=useState('');
+  useEffect(()=>{const restore=e=>{if(e.detail.keys.includes('nahjul-profile-name'))setName(readStored('nahjul-profile-name',account.user?.displayName||'Reader'))};window.addEventListener('study:restored',restore);return()=>window.removeEventListener('study:restored',restore)},[account.user]);
   useEffect(()=>{const sync=()=>setTab(readSection());window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync)},[]);
   const bookmarks=entries.filter(e=>saved.includes(contentId(e)));
   const grouped=groupAnnotations(annotations);
@@ -56,6 +61,7 @@ export default function Profile({entries, annotations, updateAnnotations, saved,
 
   return <main id="main-content" className="container profile-page">
     <Breadcrumbs navigate={navigate} items={[{label:'My profile',action:tab!=='all'?()=>showSection('all'):undefined},...(tab!=='all'?[{label:active.label}]:[])]}/>
+    <AccountPanel/>
     <div className="profile-banner">
       <div className="profile-avatar"><UserRound size={36}/></div>
       <div><div className="eyebrow">YOUR LIBRARY</div>
@@ -65,6 +71,7 @@ export default function Profile({entries, annotations, updateAnnotations, saved,
       <button className="secondary" onClick={exportNotes}><Download size={16}/> Export saved study</button>
     </div>
 
+    <StudyProgress entries={entries} open={open} navigate={navigate}/>
     <div className="profile-section-cards" aria-label="Your saved collections">
       {[sections[1],sections[2],sections[3],sections[4]].map(s=><button className={tab===s.id?'collection-shortcut shortcut-active':'collection-shortcut'} aria-label={`Open ${s.label.toLowerCase()} section`} aria-pressed={tab===s.id} onClick={()=>showSection(s.id)} key={s.id}>
         <span className="shortcut-icon"><s.icon size={22}/></span><strong>{counts[s.id]}</strong><span className="shortcut-label">{s.label}</span><span className="shortcut-caption">{s.id==='highlight'?'View your marked words':s.id==='bookmarks'?'Return to saved reading':s.id==='note'?'Read your reflections':'Revisit your drawings'} <ChevronRight size={13}/></span>
@@ -72,7 +79,7 @@ export default function Profile({entries, annotations, updateAnnotations, saved,
     </div>
 
     <div className="profile-workspace">
-      <aside className="profile-sidebar"><div className="eyebrow">MY COLLECTIONS</div><nav className="profile-section-nav" aria-label="Saved study sections">{sections.map(s=><button key={s.id} aria-label={s.label} aria-current={tab===s.id?'page':undefined} aria-pressed={tab===s.id} onClick={()=>showSection(s.id)}><s.icon size={17}/><span>{s.label}</span><b>{counts[s.id]}</b></button>)}</nav><p><Check size={14}/> Stored on this device</p></aside>
+      <aside className="profile-sidebar"><div className="eyebrow">MY COLLECTIONS</div><nav className="profile-section-nav" aria-label="Saved study sections">{sections.map(s=><button key={s.id} aria-label={s.label} aria-current={tab===s.id?'page':undefined} aria-pressed={tab===s.id} onClick={()=>showSection(s.id)}><s.icon size={17}/><span>{s.label}</span><b>{counts[s.id]}</b></button>)}</nav><p><Check size={14}/> {account.user?syncLabel(account.sync):'Stored on this device'}</p></aside>
       <section className="profile-collection" data-profile-section={active.path} aria-labelledby="saved-section-title">
         <div className="collection-section-heading"><div><div className="eyebrow">{tab==='highlight'?'YOUR HIGHLIGHTS':'SAVED STUDY'}</div><h2 id="saved-section-title">{active.title}</h2><p>{active.description}</p></div><span className="collection-total">{counts[tab]}</span></div>
         <div className="collection-search-row"><label className="collection-search"><Search size={17}/><input aria-label="Search saved study" placeholder={tab==='highlight'?'Search highlights…':'Search saved items…'} value={query} onChange={e=>setQuery(e.target.value)}/></label>{tab!=='bookmarks'&&<select aria-label="Sort saved items" value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>}</div>
@@ -92,6 +99,6 @@ export default function Profile({entries, annotations, updateAnnotations, saved,
         {!visibleCount&&<div className="empty collection-empty"><active.icon size={34}/><h3>{search||color!=='all'?'No matching saved words':tab==='highlight'?'No highlights yet':tab==='bookmarks'?'No saved passages yet':'Nothing saved here yet'}</h3><p>{search||color!=='all'?'Try another search or select all colors.':tab==='highlight'?'Choose Marker in the reader, then select any word or passage. Your exact selection will appear in this section.':'Bookmark a passage or add a highlight, note or pencil mark while reading.'}</p><button className="primary" onClick={()=>navigate('Sayings')}>Continue reading <ArrowUpRight size={16}/></button></div>}
       </section>
     </div>
-    <p className="profile-privacy">Your profile and study notes are stored in this browser. Export saved study to keep a backup.</p>
+    <p className="profile-privacy">{account.user?syncLabel(account.sync)+'. Your signed-in library syncs across your devices; offline changes stay saved here until you reconnect.':'Your guest library is saved in this browser. Sign in above to sync across devices, or export saved study to keep a backup.'}</p>
   </main>;
 }

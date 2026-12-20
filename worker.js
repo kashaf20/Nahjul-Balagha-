@@ -1,8 +1,10 @@
 // Workers' static asset handler returns whole files for Range requests.
 // Media needs real byte ranges for lyric seeking and mobile video playback.
+import {studyApi} from './server/study-api.js';
 export default {
  async fetch(request,env){
   const path=new URL(request.url).pathname;
+  if(path.startsWith('/api/'))return studyApi(request,env);
   const media=(path.startsWith('/audio/')&&path.endsWith('.mp3'))||(path.startsWith('/video/')&&path.endsWith('.mp4'));
   if(!media||!['GET','HEAD'].includes(request.method))return env.ASSETS.fetch(request);
   const assetHeaders=new Headers(request.headers);
