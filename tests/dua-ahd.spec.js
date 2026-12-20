@@ -18,7 +18,7 @@ async function currentArabicIsVisible(page){
  });
 }
 
-test('Dua Ahd preserves the supplied text, original audio and recording differences',()=>{
+test('Dua Ahad preserves the supplied text, original audio and recording differences',()=>{
  expect(crypto.createHash('sha256').update(fs.readFileSync('public/'+track.audio)).digest('hex')).toBe(track.audioSha256);
  const source=fs.readFileSync('data/recitations/dua-ahd-source.txt','utf8');
  expect(track.lines).toHaveLength(80);expect(track.lines.filter(l=>l.spoken!==false)).toHaveLength(79);
@@ -41,14 +41,14 @@ test('Dua Ahd preserves the supplied text, original audio and recording differen
  for(const key of ['arabic','transliteration','translation'])expect(openingSource).toContain(track.opening[key]);
 });
 
-test('Dua Ahd is discoverable on home, recitation index and global search',async({page})=>{
+test('Dua Ahad is discoverable on home, recitation index and global search',async({page})=>{
  await page.goto('/');await expect(page.locator('.home-recitations .recitation-card')).toHaveCount(2);
- await page.locator('.home-recitations .recitation-card').filter({hasText:'Dua Ahd'}).click();
- await expect(page).toHaveURL(/#\/recitations\/dua-ahd$/);await expect(page.locator('.recitation-line-item')).toHaveCount(80);
+ await page.locator('.home-recitations .recitation-card').filter({hasText:'Dua Ahad'}).click();
+ await expect(page).toHaveURL(/#\/recitations\/dua-ahad$/);await expect(page.locator('.recitation-line-item')).toHaveCount(80);
  await navigate(page,'Recitations');await page.getByLabel('Search recitations',{exact:true}).fill('Ahad');
- await expect(page.locator('.recitation-card')).toHaveCount(1);await expect(page.locator('.recitation-card')).toContainText('Dua Ahd');
- await page.getByLabel('Search recitations',{exact:true}).blur();await page.keyboard.press('/');await page.getByLabel('Search everything',{exact:true}).fill('Dua Ahd');
- await page.locator('.global-result').filter({hasText:'Dua Ahd'}).click();await expect(page.locator('.recitation-line-item')).toHaveCount(80);
+ await expect(page.locator('.recitation-card')).toHaveCount(1);await expect(page.locator('.recitation-card')).toContainText('Dua Ahad');
+ await page.getByLabel('Search recitations',{exact:true}).blur();await page.keyboard.press('/');await page.getByLabel('Search everything',{exact:true}).fill('Dua Ahad');
+ await page.locator('.global-result').filter({hasText:'Dua Ahad'}).click();await expect(page.locator('.recitation-line-item')).toHaveCount(80);
 });
 
 test('Dua follows real playback on a phone and skips the unrecited salutation',async({page})=>{
@@ -79,7 +79,7 @@ test('compact player persists across pages and controls the same audio element',
  await page.getByRole('button',{name:'Collapse audio controls',exact:true}).click();await expect(page.locator('.recitation-mini')).toBeVisible();
  await page.locator('.recitation-mini').getByRole('button',{name:'Play recitation',exact:true}).click();
  await expect.poll(()=>media(page).evaluate(a=>a.currentTime)).toBeGreaterThan(position);
- await page.locator('.recitation-player-track').click();await expect(page).toHaveURL(/#\/recitations\/dua-ahd$/);
+ await page.locator('.recitation-player-track').click();await expect(page).toHaveURL(/#\/recitations\/dua-ahad$/);
  await expect(page.locator('.is-active[data-line="20"]')).toBeVisible();
  await navigate(page,'Home');await page.getByRole('button',{name:'Close audio player',exact:true}).click();
  await expect(page.locator('.recitation-player')).toHaveCount(0);await expect(media(page)).toHaveJSProperty('paused',true);
@@ -95,7 +95,7 @@ test('browsing another recitation preserves playback; switching restores each po
  await page.getByRole('button',{name:'Play from line 10',exact:true}).click();
  await expect(media(page)).toHaveAttribute('src',/ziyarat-ashura/);await expect(page.locator('.is-active[data-line="10"]')).toBeVisible();
  await expect(media(page)).toHaveJSProperty('paused',false);
- await navigate(page,'Recitations');await page.locator('.recitation-card').filter({hasText:'Dua Ahd'}).click();
+ await navigate(page,'Recitations');await page.locator('.recitation-card').filter({hasText:'Dua Ahad'}).click();
  await expect(page.locator('.recitation-line-item')).toHaveCount(80);
  await page.locator('.recitation-hero-actions .primary').click();
  await expect(media(page)).toHaveAttribute('src',/dua-ahd/);await expect(page.locator('.is-active[data-line="30"]')).toBeVisible();
@@ -143,20 +143,21 @@ test('phone mini player returns to the current line while paused with Follow off
 });
 
 test('desktop reading sidebar leaves the page interactive and both scroll independently',async({page})=>{
- await page.setViewportSize({width:1440,height:640});await open(page);
+ await page.setViewportSize({width:1440,height:520});await open(page);
  await page.getByRole('button',{name:'Recitation settings',exact:true}).click();
  const panel=page.getByRole('dialog',{name:'Reading Settings',exact:true});await expect(panel).toHaveAttribute('aria-modal','false');
- await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.body).overflow)).not.toBe('hidden');
- await page.mouse.move(350,420);await page.mouse.wheel(0,500);
- await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(250);await expect(panel).toBeVisible();
+ const reading=page.locator('.recitation-page');await expect(reading).toHaveAttribute('data-settings-scroll','true');
+ await expect(reading).toHaveCSS('overflow-y','auto');
+ await page.mouse.move(350,300);await page.mouse.wheel(0,500);
+ await expect.poll(()=>reading.evaluate(e=>e.scrollTop)).toBeGreaterThan(250);await expect(panel).toBeVisible();
  await page.mouse.move(1250,470);await page.mouse.wheel(0,350);
  await expect.poll(()=>panel.evaluate(element=>element.scrollTop)).toBeGreaterThan(0);
  await expect(panel).toBeVisible();
  await page.locator('[data-line="3"] .recitation-verse-body').click();await expect(media(page)).toHaveJSProperty('paused',false);
  await expect(page.locator('.is-active[data-line="3"]')).toBeVisible();
  await expect(panel).toBeVisible();
- expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollbarWidth)).toBe('thin');
- expect(await panel.evaluate(element=>getComputedStyle(element).scrollbarWidth)).toBe('thin');
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement,'::-webkit-scrollbar').width)).toBe('6px');
+ expect(await panel.evaluate(element=>getComputedStyle(element,'::-webkit-scrollbar').width)).toBe('6px');
 });
 
 test('Dua opening and lyric boundaries highlight from the native audio clock at 1x and 2x',async({page})=>{

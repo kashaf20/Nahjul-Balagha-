@@ -56,7 +56,7 @@ function App({entries}){
  const updateAnnotations=updater=>setAnnotations(previous=>{const next=typeof updater==='function'?updater(previous):updater;if(!saveStored(annotationKey,next))setStorageError('Device storage is full or unavailable. Export your saved study before leaving this page.');return next});
  const navigate=destination=>{
   const recitation=recitationForDestination(destination);
-  window.history.replaceState({},'','#/'+(recitation?'recitations/'+recitation.id:destination==='Source book'?'source':destination.toLowerCase()));
+  window.history.replaceState({},'','#/'+(recitation?'recitations/'+(recitation.slug||recitation.id):destination==='Source book'?'source':destination.toLowerCase()));
   setRecitationDetail(recitation?.id||null);setPage(recitation?'Recitations':destination);setReader(null);setInitialAnnotation(null);setQuery('');setTopic('All');setListPage(1);setMenu(false);setSearchOpen(false);window.scrollTo(0,0);
  };
  const open=(entry,annotation=null)=>{

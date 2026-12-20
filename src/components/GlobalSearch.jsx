@@ -2,7 +2,7 @@ import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Search,ArrowUpRight,BookOpen,X} from 'lucide-react';
 import {matches} from '../experience.js';
 import {recitations} from '../recitation.js';
-const recitationResults=recitations.map((track,index)=>({...track,kind:'recitation',type:'Recitations',number:index,topic:track.kind,text:`${track.arabicTitle} ${track.reciter} ${track.id==='dua-ahd'?'Dua Ahad':''}`,desc:'Ali Fani · Arabic, transliteration & English · with audio'}));
+const recitationResults=recitations.map((track,index)=>({...track,kind:'recitation',type:'Recitations',number:index,topic:track.kind,text:`${track.arabicTitle} ${track.reciter} ${track.id==='dua-ahd'?'Dua Ahad Dua Ahd':''}`,desc:'Ali Fani · Arabic, transliteration & English · with audio'}));
 export default function GlobalSearch({entries,onClose,open,navigate,initialQuery=''}){
  const [query,setQuery]=useState(initialQuery),[filter,setFilter]=useState('Everything'),[selected,setSelected]=useState(0);
  const input=useRef(null),dialog=useRef(null),previous=useRef(document.activeElement);
