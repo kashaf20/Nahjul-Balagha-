@@ -1,0 +1,17 @@
+line,start,end,acoustic_end,confidence,note
+1,7.923,13.723,11.562,0.806,Arabic acoustic onset cross-checked against transcription
+2,13.723,17.522,16.363,0.557,Arabic acoustic onset cross-checked against transcription
+3,17.522,23.082,23.062,0.677,Arabic acoustic onset cross-checked against transcription
+4,23.082,29.302,28.663,0.6,Arabic acoustic onset cross-checked against transcription
+5,29.302,36.242,35.682,0.756,Arabic acoustic onset cross-checked against transcription
+6,36.242,44.703,41.843,0.713,Arabic acoustic onset cross-checked against transcription
+7,44.703,54.123,52.382,0.663,Arabic acoustic onset cross-checked against transcription
+8,54.123,59.163,57.062,0.57,Arabic acoustic onset cross-checked against transcription
+9,59.163,63.803,62.002,0.898,Arabic acoustic onset cross-checked against transcription
+10,63.803,67.763,65.843,0.747,Arabic acoustic onset cross-checked against transcription
+11,67.763,71.642,70.802,0.757,Arabic acoustic onset cross-checked against transcription
+12,71.642,76.883,74.162,0.833,Arabic acoustic onset cross-checked against transcription
+13,76.883,85.683,84.322,0.711,Arabic acoustic onset cross-checked against transcription
+14,85.683,89.983,89.562,0.736,Arabic acoustic onset cross-checked against transcription
+15,89.983,96.803,94.522,0.694,Arabic acoustic onset cross-checked against transcription
+16,96.803,111.8,122.543,0.713,Sustained final vowel ends at 111.8; weak forced characters in silent outro excluded

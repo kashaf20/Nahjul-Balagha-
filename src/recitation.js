@@ -1,6 +1,7 @@
 export const ashura={id:'ziyarat-ashura',title:'Ziyarat Ashura · Imam Hussain (AS)',shortTitle:'Ziyarat Ashura',arabicTitle:'زيارة عاشوراء',kind:'Ziyarat',subtitle:'A salutation to Imam al-Husayn (AS)',reciter:'Ali Fani',duration:700.63,lineCount:136,audio:'audio/ziyarat-ashura-ali-fani.mp3',data:'data/recitations/ziyarat-ashura.json?timing=2',destination:'Ziyarat Ashura'};
 export const ahd={id:'dua-ahd',slug:'dua-ahad',title:'Dua Ahad',shortTitle:'Dua Ahad',arabicTitle:'دعاء العهد',kind:'Dua',subtitle:'Supplication of Allegiance to Imam al-Mahdi (AJTF)',reciter:'Ali Fani',duration:516.127,lineCount:80,audio:'audio/dua-ahd-ali-fani.mp3',data:'data/recitations/dua-ahd.json?timing=2',destination:'Dua Ahad'};
-export const recitations=[ashura,ahd];
+export const noor={id:'dua-noor',title:'Dua Noor',shortTitle:'Dua Noor',arabicTitle:'دعاء النور',kind:'Dua',subtitle:'The Supplication of Light',reciter:'Ali Fani',duration:122.54,lineCount:16,audio:'audio/dua-noor-ali-fani.mp3',data:'data/recitations/dua-noor.json?timing=1',destination:'Dua Noor'};
+export const recitations=[ashura,ahd,noor];
 export const getRecitation=id=>recitations.find(track=>track.id===(id==='dua-ahad'?'dua-ahd':id));
 export const recitationForDestination=name=>recitations.find(track=>track.destination===name||track.id===name||track.slug===name||(track.id==='dua-ahd'&&name==='Dua Ahd'));
 export const progressKeyFor=id=>id===ashura.id?'nahjul-ashura-progress-v1':`nahjul-${id}-progress-v1`;

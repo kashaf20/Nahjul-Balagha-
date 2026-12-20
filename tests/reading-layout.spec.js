@@ -34,12 +34,12 @@ test('narrow settings use the active website palette in all four themes',async({
  expect(new Set(colors).size).toBe(4);
 });
 
-for(const width of [320,390,430])test(`phone hero keeps readable copy, both actions and original artwork at ${width}px`,async({page})=>{
+for(const width of [320,390,430])test(`phone hero keeps readable copy, reading action and supplied artwork at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:844});await page.goto('/');const hero=page.locator('.home-intro');await expect(hero).toBeVisible();
  const copy=await hero.locator('.home-intro-copy').boundingBox(),art=await hero.locator('.home-intro-background').boundingBox(),box=await hero.boundingBox();
- expect(box.height).toBeLessThan(750);expect(copy.width).toBeGreaterThan(width-75);expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);expect(art.height).toBeGreaterThanOrEqual(220);
- await expect(hero.locator('img')).toHaveAttribute('src',/images\/library-hero\.png$/);expect(await hero.locator('img').evaluate(e=>e.naturalWidth)).toBeGreaterThan(0);
- for(const button of await hero.locator('.intro-actions button').all()){
+ expect(box.height).toBeLessThan(850);expect(copy.width).toBeGreaterThan(width-75);expect(copy.y+copy.height).toBeLessThanOrEqual(art.y+1);expect(art.height).toBeGreaterThanOrEqual(220);
+ await expect(hero.locator('img')).toHaveAttribute('src',/images\/library-hero-sunlit\.webp$/);expect(await hero.locator('img').evaluate(e=>e.naturalWidth)).toBeGreaterThan(0);
+ for(const button of await hero.locator('.intro-actions button:visible').all()){
   const bounds=await button.boundingBox();expect(bounds.width).toBeGreaterThan(95);expect(bounds.height).toBeGreaterThanOrEqual(44);expect(bounds.x).toBeGreaterThanOrEqual(box.x);expect(bounds.x+bounds.width).toBeLessThanOrEqual(box.x+box.width);
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

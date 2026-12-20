@@ -42,7 +42,7 @@ test('Dua Ahad preserves the supplied text, original audio and recording differe
 });
 
 test('Dua Ahad is discoverable on home, recitation index and global search',async({page})=>{
- await page.goto('/');await expect(page.locator('.home-recitations .recitation-card')).toHaveCount(2);
+ await page.goto('/');await expect(page.locator('.home-recitations .recitation-card')).toHaveCount(3);
  await page.locator('.home-recitations .recitation-card').filter({hasText:'Dua Ahad'}).click();
  await expect(page).toHaveURL(/#\/recitations\/dua-ahad$/);await expect(page.locator('.recitation-line-item')).toHaveCount(80);
  await navigate(page,'Recitations');await page.getByLabel('Search recitations',{exact:true}).fill('Ahad');

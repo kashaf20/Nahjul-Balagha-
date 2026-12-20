@@ -1,0 +1,95 @@
+Dua Noor — user-supplied Arabic/Persian prayer and screenshots
+
+Arabic prayer as pasted:
+بِسْمِ اللهِ الرَّحْمنِ الرَّحِیمِ
+بِسْمِ اللّهِ النُّورِ بِسْمِ اللّهِ نُورِ النُّورِ بِسْمِ اللّهِ نُورٌ عَلى نُورٍ بِسْمِ اللّهِ
+الَّذى هُوَ مُدَبِّرُ الاُْمُورِ بِسْمِ اللّهِ الَّذى خَلَقَ النُّورَ مِنَْ النُّورِ اَلْحَمْدُ لِلّهِ
+الَّذى خَلَقَ النُّورَ مِنَ النُّورِ وَاَنْزَلَ النُّورَ عَلىَ الطُّورِ فى کِتابٍ
+مَسْطُورٍ فى رَقٍّ مَنْشُورٍ بِقَدَرٍ مَقْدُورٍ عَلى نَبِی مَحْبُورٍ اَلْحَمْدُ لِلّهِ
+الَّذى هُوَ بِالْعِزِّ مَذْکُورٌ وَبِالْفَخرِ مَشْهُورٌ وَعَلَى السَّرّاَّءِ وَالضَّرّاَّءِ
+مَشْکُورٌ وَ صَلَّى اللّهُ عَلى سَیِّدِنا مُحَمَّدٍ وَآلِهِ الطّاهِرینَ
+
+Screenshot transliteration includes the additional phrases WAL BAITIL MA'MOOR WAS SAQFIL MARFOO'. The Arabic text, English screenshots and recording omit these two phrases. They are preserved here as transliteration variants and excluded from the timed reading. The screenshots' historical commentary is not recitation text.
+
+Reading text, normalized into phrases for synchronization:
+
+بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ
+bismillahi alrrahmani alrrahimi
+In the Name of Allah, the All-beneficent, the All-merciful.
+
+بِسْمِ اللّٰهِ النُّورِ
+bismillahi alnnuri
+In the Name of Allah, the Light.
+
+بِسْمِ اللّٰهِ نُورِ النُّورِ
+bismillahi nuri alnnuri
+In the Name of Allah, the Light of the Light.
+
+بِسْمِ اللّٰهِ نُورٌ عَلَىٰ نُورٍ
+bismillahi nurun `ala nurin
+In the Name of Allah; Light on Light.
+
+بِسْمِ اللّٰهِ الَّذِي هُوَ مُدَبِّرُ الْأُمُورِ
+bismillahi alladhi huwa mudabbiru al-umuri
+In the Name of Allah Who is the Manager of all affairs.
+
+بِسْمِ اللّٰهِ الَّذِي خَلَقَ النُّورَ مِنَ النُّورِ
+bismillahi alladhi khalaqa alnnura mina alnnuri
+In the Name of Allah Who has created the Light from the Light.
+
+الْحَمْدُ لِلّٰهِ الَّذِي خَلَقَ النُّورَ مِنَ النُّورِ
+alhamdu lillahi alladhi khalaqa alnnura mina alnnuri
+All praise be to Allah Who has created the Light from the Light
+
+وَأَنْزَلَ النُّورَ عَلَى الطُّورِ
+wa anzala alnnura `ala altturi
+and has revealed the Light on the Mount,
+
+وَالْبَيْتِ الْمَعْمُورِ
+wa albayti alma`muri
+and the Inhabited House,
+
+وَالسَّقْفِ الْمَرْفُوعِ
+wa alssaqfi almarfu`i
+and the raised roof,
+
+فِي كِتَابٍ مَسْطُورٍ
+fi kitabin masturin
+in a Scripture inscribed,
+
+فِي رَقٍّ مَنْشُورٍ
+fi raqqin manshurin
+on fine parchment unrolled,
+
+بِقَدَرٍ مَقْدُورٍ
+biqadarin maqdurin
+in measure that is pre-appointed,
+
+عَلَىٰ نَبِيٍّ مَحْبُورٍ
+`ala nabiyyin mahburin
+on a Reverent Prophet.
+
+الْحَمْدُ لِلّٰهِ الَّذِي هُوَ بِالْعِزِّ مَذْكُورٌ
+alhamdu lillahi alladhi huwa bil`izzi madhkurun
+All praise be to Allah Who is always mentioned with honor,
+
+وَبِالْفَخْرِ مَشْهُورٌ
+wa bilfakhri mashhurun
+known for pride,
+
+وَعَلَى السَّرَّاءِ وَالضَّرَّاءِ مَشْكُورٌ
+wa `ala alssarra-i wa alddarra-i mashkurun
+and thanked in joy and grief.
+
+وَصَلَّى اللّٰهُ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ وَآلِهِ الطَّاهِرِينَ
+wa salla allahu `ala sayyidina muhammadin wa alihi alttahirina
+May Allah bless Muhammad and his Household, the pure.
+
+Original Persian translation supplied alongside Arabic (not labeled English in the website):
+به نام خداوند بخشنده مهربان
+بنام خدا نور (عالم ) بنام خدا نور نور (جهان هستى ) بنام خدا که نورى است فوق نور بنام خدایى
+که تدبیرکننده کارهاست بنام خدایى که نور (عالم ) را از نور (خود) آفرید ستایش خاص خدایى است
+که آفرید نور را از نور و نازل فرمود نور را بر کوه طور در میان نامه
+نوشته شده و ورقه اى گشوده به اندازه معین بر پیامبرى دانشمند، ستایش خاص خدایى است
+که او به عزت و شوکت یاد شده و به فخر مشهور است و در هر حال در خوشى و ناخوشى
+سپاسگزارى شده و درود خدا بر آقاى ما محمد و آل پاکیزه اش باد
